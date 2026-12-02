@@ -1396,11 +1396,12 @@ footer > a:not(.brand) {
   content: "";
   position: absolute;
   right: 9%;
-  top: 25%;
-  width: 15%;
-  height: 50%;
+  top: 50%;
+  width: 10%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 54% 46%, #35374d, #080a10 48%, #161922 70%);
+  background: radial-gradient(circle at 40% 36%, #252b3b 8%, #10131d 30%, #06080d 51%, #151820 66%, #08090d 76%);
 }
 .hero-phone { transform-style: preserve-3d; }
 .hero-phone .iphone-model { --iphone-depth: 5px; }
