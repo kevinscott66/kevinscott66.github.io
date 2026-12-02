@@ -59,9 +59,7 @@ export function ProjectJourney({ lang, ru }) {
           >
             <div className="device-float">
               <img
-                src={p.id === "airchat"
-                  ? "/assets/media/devices/iphone-airchat-aligned.webp"
-                  : `/assets/media/devices/iphone-${p.id}-detail.webp`}
+                src={`/assets/media/devices/iphone-${p.id}-chapter.webp`}
                 alt={ru ? `Интерфейс ${p.name} на iPhone 15 Pro` : `${p.name} interface on iPhone 15 Pro`}
                 className="portrait"
                 width="460"
