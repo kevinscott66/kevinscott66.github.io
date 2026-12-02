@@ -53,6 +53,7 @@ export function ProjectJourney({ lang, ru }) {
                 : `Enlarge ${p.name} screenshot`
             }
           >
+            <div className="device-float"><div className="device-phone">
             <ImageAsset
               src={"/assets/media/" + p.image}
               alt={
@@ -64,6 +65,7 @@ export function ProjectJourney({ lang, ru }) {
               height={p.id === "kom17" ? 1824 : 1280}
               loading="lazy"
             />
+            </div></div>
             <span>
               {ru ? "Открыть полный экран" : "View full screenshot"}
               <MoveUpRight size={16} />

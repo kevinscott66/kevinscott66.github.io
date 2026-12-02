@@ -48,7 +48,7 @@ for (const lang of ["en", "ru"]) {
 }
 await rm(path.join(repo, "assets/coreverse/index.html"));
 const notices = [];
-for (const p of ["react", "react-dom", "three", "lucide-react"]) {
+for (const p of ["react", "react-dom", "lucide-react"]) {
   try {
     notices.push(
       p +
