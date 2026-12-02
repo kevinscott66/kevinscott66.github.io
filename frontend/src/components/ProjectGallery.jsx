@@ -1,4 +1,3 @@
-import { Out } from "./Out.jsx";
 import { other } from "../projects.js";
 import { ImageAsset } from "./ImageAsset.jsx";
 import { ArrowUpRight } from "lucide-react";
@@ -39,34 +38,28 @@ export function ProjectGallery({ lang, ru, filter, setFilter }) {
             .map((p) => {
               const name = ru ? p.name : p.nameEn || p.name;
               return (
-                <article className="other-card" key={p.id}>
-                  <a
-                    id={p.id}
-                    className="other-project"
-                    href={p.link}
-                    target={p.link.startsWith("/") ? undefined : "_blank"}
-                    rel="noreferrer"
-                  >
-                    <div className="other-image">
-                      <ImageAsset
-                        src={"/assets/media/" + p.image}
-                        sizes="(max-width: 390px) 88vw, (max-width: 1100px) 41vw, 28vw"
-                        alt={name}
-                        loading="lazy"
-                      />
-                    </div>
-                    <div>
-                      <h3>{name}</h3>
-                      <ArrowUpRight size={24} />
-                    </div>
-                    <p>{p[lang]}</p>
-                  </a>
-                  {p.source && (
-                    <Out href={p.source} className="other-source">
-                      {ru ? "Исходники на GitHub" : "Source on GitHub"}
-                    </Out>
-                  )}
-                </article>
+                <a
+                  id={p.id}
+                  key={p.id}
+                  className="other-project"
+                  href={p.link}
+                  target={p.link.startsWith("/") ? undefined : "_blank"}
+                  rel="noreferrer"
+                >
+                  <div className="other-image">
+                    <ImageAsset
+                      src={"/assets/media/" + p.image}
+                      sizes="(max-width: 390px) 88vw, (max-width: 1100px) 41vw, 28vw"
+                      alt={name}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <h3>{name}</h3>
+                    <ArrowUpRight size={24} />
+                  </div>
+                  <p>{p[lang]}</p>
+                </a>
               );
             })}
         </div>

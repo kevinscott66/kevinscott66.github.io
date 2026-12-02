@@ -3,6 +3,16 @@ import { money, escapeHTML as esc } from "./format.js";
 import { bindProductSwipe } from "./swipe.js";
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 let selected = 0, quantity = 1, cart = {}, toastTimer, colorLayer = 0, swipeDirection = 1;
+const narrow = matchMedia("(width < 860px)");
+function updateLayout() {
+  const layout = narrow.matches ? "mobile" : "desktop";
+  document.body.dataset.layout = layout;
+  document.body.classList.toggle("layout-mobile", layout === "mobile");
+  document.body.classList.toggle("layout-desktop", layout === "desktop");
+}
+updateLayout();
+narrow.addEventListener("change", updateLayout);
+
 function toast(message) {
   $("#toast").textContent = message;
   $("#toast").classList.add("visible");
@@ -155,8 +165,16 @@ function add(id, amount = 1) {
 function details(id) {
   const p = catalog.find((p) => p.id === id);
   if (!p) return;
-  $("#product-details").innerHTML =
-    `<img draggable="false" src="${esc(p.image)}" alt="${esc(p.name)}"><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p><p>${money(p.price)} · ${esc(p.weight)}</p>`;
+  const photo = p.sourcePhoto
+    ? `<details class="source-photo"><summary>Реальное фото образца</summary><img src="${esc(p.sourcePhoto)}" alt="Исходная фотография мороженого" loading="lazy"></details>`
+    : '<p class="detail-note">Стилизованное изображение образца.</p>';
+  $("#product-details").innerHTML = `
+    <div class="demo-product-intro">
+      <img class="demo-detail-image demo-detail-${esc(p.id)}" src="${esc(p.image)}" alt="${esc(p.name)}">
+      <div><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p><p><strong>${money(p.price)}</strong> · ${esc(p.weight)}</p></div>
+    </div>
+    ${photo}
+    <p class="detail-note">Вес и цена указаны для примера.</p>`;
   showDialog($("#product-dialog"));
 }
 function renderCatalogue() {
@@ -246,6 +264,11 @@ $("#composition-link").onclick = () => {
   if (catalog[selected]) details(catalog[selected].id);
 };
 $("#open-how").onclick = () => showDialog($("#how-dialog"));
+$("[data-how]").onclick = () => showDialog($("#how-dialog"));
+$$("[data-delivery]").forEach(button => {
+  button.onclick = () => showDialog($("#delivery-dialog"));
+});
+
 $("#selected-minus").onclick = () => {
   quantity = Math.max(1, quantity - 1);
   $("#selected-quantity").textContent = quantity;

@@ -78,12 +78,11 @@ export const other = [
     id: "icecream",
     name: "Домашнее мороженое",
     nameEn: "Homemade Ice Cream",
-    image: "icecream-storefront-demo.webp",
+    image: "icecream-storefront-layout.webp",
     type: "own",
     ru: "Витрина домашнего мороженого: выбор вкусов, корзина и предзаказ на дату. В демо можно пройти оформление.",
     en: "A homemade ice cream storefront with a flavour carousel, cart and date selection. Try the checkout in the demo.",
     link: "/demos/icecream/",
-    source: "https://github.com/kevinscott66/icecream-storefront-demo",
   },
   {
     id: "sloyra",
