@@ -1264,75 +1264,26 @@ footer > a:not(.brand) {
 }
 .laptop-flight {
   position: absolute;
-  left: 8%;
-  top: 65px;
+  left: 6%;
+  top: 0;
   width: 84%;
   transform: translate3d(calc(var(--flight) * -120px), calc(var(--flight) * -90px), calc(var(--flight) * 200px)) rotateY(calc(var(--flight) * -18deg));
   opacity: calc(1 - var(--flight));
   transition: transform 0.3s ease-out, opacity 0.2s ease-out;
 }
-.laptop {
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(7deg) rotateY(18deg) rotateZ(-8deg);
-}
-.laptop-lid {
-  position: relative;
-  padding: 14px 9px 10px;
-  background: linear-gradient(135deg, #828b99, #323a49 12%, #10151e 75%, #697181);
-  border-radius: 12px 12px 5px 5px;
-  box-shadow: -8px 18px 32px #0007;
-  border: 1px solid #8e99a5;
-  transform: translateZ(3px);
-}
-.laptop-lid img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; border-radius: 3px; }
-.laptop-camera { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #080b14; top: 5px; left: 50%; }
-.laptop-base {
-  height: 155px;
-  position: relative;
-  padding: 10px 24px;
-  transform-origin: top center;
-  transform: rotateX(62deg);
-  transform-style: preserve-3d;
-  background: linear-gradient(110deg, #9aa3ae, #505d6b 48%, #b1b8c2);
-  border-radius: 3px 3px 16px 16px;
-  box-shadow: 0 7px 0 #343d4a, 0 10px 0 #78818e, 10px 30px 45px #0008;
-}
-.laptop-keys { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: 83px; }
-.laptop-keys i { background: #151c27; border-radius: 2px; box-shadow: 0 1px 0 #c0c8d155; }
-.laptop-trackpad { width: 30%; height: 35px; margin: 9px auto 0; border: 1px solid #344251; border-radius: 4px; }
 .phone-flight {
   position: absolute;
   width: 26%;
   right: 0;
-  top: 170px;
+  top: 190px;
   transform: translate3d(calc(var(--flight) * 80px), calc(var(--flight) * -50px), 40px);
   opacity: calc(1 - var(--flight));
   transition: transform 0.3s ease-out, opacity 0.2s ease-out;
 }
 .hero-phone { transform: rotateY(-22deg) rotateZ(10deg); }
-.device-phone {
-  position: relative;
-  padding: 7px;
-  background: linear-gradient(135deg, #a2abb8, #313a49 12%, #101620 55%, #717e90);
-  border-radius: 27px;
-  box-shadow: 5px 5px 0 #333f50, 16px 26px 42px #0008;
-}
-.device-phone::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: calc(50% - 12px);
-  width: 24px;
-  height: 5px;
-  border-radius: 5px;
-  background: #080b14;
-  z-index: 1;
-}
-.device-phone::after { content: ""; position: absolute; width: 3px; height: 25px; background: #8290a1; top: 65px; right: -2px; border-radius: 2px; }
-.device-phone img { display: block; width: 100%; height: auto; border-radius: 20px; }
-.hero-phone .device-phone { padding: 5px; border-radius: 20px; }
-.hero-phone img { border-radius: 15px; }
+.hero-objects img { display: block; width: 100%; height: auto; }
+.laptop-flight img { rotate: -7deg; }
+.device-credits { font-size: 11px; }
 .device-float { animation: device-drift 8s ease-in-out infinite paused; }
 .hero-phone { animation-name: phone-drift; animation-delay: -3s; }
 .journey.is-page-visible:not(.simple) .is-in-view .device-float { animation-play-state: running; }
@@ -1351,27 +1302,20 @@ footer > a:not(.brand) {
   transform: perspective(1100px) translateY(calc(50px * (1 - var(--screen-reveal, 1)))) rotateY(calc(-18deg * (1 - var(--screen-reveal, 1)))) rotateZ(calc(3deg * (1 - var(--screen-reveal, 1))));
   transition: transform 0.3s ease-out;
 }
-.chapter .device-phone img { max-height: 62vh; width: auto; max-width: 100%; margin: auto; }
+.chapter .device-float img { max-height: 62vh; width: auto; max-width: 100%; margin: auto; }
 .project-screen > span { margin-top: 16px; }
 .project-screen:hover .device-float, .project-screen:focus-visible .device-float { animation-play-state: paused !important; }
 .simple .hero-objects { --flight: 0 !important; }
 @media (min-width: 701px) and (max-width: 1100px) {
   .hero-objects { left: 0; width: 41%; top: calc(50% - 180px); height: 350px; }
-  .laptop-base { height: 110px; padding: 8px 15px; }
-  .laptop-keys { height: 53px; gap: 2px; }
-  .laptop-trackpad { height: 27px; margin-top: 7px; }
   .phone-flight { top: 145px; }
 }
 @media (max-width: 700px) {
   .hero { min-height: 850px; }
-  .hero-objects { left: 8%; top: auto; bottom: 112px; width: 78%; height: 270px; }
-  .laptop-flight { top: 14px; left: 3%; width: 80%; }
-  .laptop-lid { padding: 10px 6px 6px; border-radius: 9px 9px 3px 3px; }
-  .laptop-base { height: 100px; padding: 8px 15px; }
-  .laptop-keys { height: 49px; gap: 2px; }
-  .laptop-trackpad { height: 26px; margin-top: 6px; }
-  .phone-flight { top: 62px; right: 0; width: 27%; }
-  .chapter .device-phone img { max-height: 500px; }
+  .hero-objects { left: 50%; top: auto; bottom: 102px; width: min(78%, 345px); height: 265px; transform: translateX(-50%); }
+  .laptop-flight { top: 0; left: 3%; width: min(81%, 255px); }
+  .phone-flight { top: 80px; right: 0; width: min(28%, 94px); }
+  .chapter .device-float img { max-height: 500px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .device-float { animation: none !important; }

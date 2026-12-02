@@ -1,6 +1,5 @@
 import { mainProjects } from "../projects.js";
 import { Out } from "./Out.jsx";
-import { ImageAsset } from "./ImageAsset.jsx";
 import { MoveUpRight, ArrowDown } from "lucide-react";
 export function ProjectJourney({ lang, ru }) {
   return (
@@ -28,6 +27,11 @@ export function ProjectJourney({ lang, ru }) {
                 {ru ? "Разобрать кейс" : "Read the case"}
               </Out>
               <Out href={p.source}>{ru ? "Исходники" : "Source"}</Out>
+              {p.id === "agent" && (
+                <Out href="/assets/media/devices/agent-mac.webp">
+                  {ru ? "Интерфейс на Mac" : "Interface on Mac"}
+                </Out>
+              )}
               {p.live && (
                 <Out href={p.live}>
                   {ru ? "Открыть приложение" : "Open app"}
@@ -53,19 +57,17 @@ export function ProjectJourney({ lang, ru }) {
                 : `Enlarge ${p.name} screenshot`
             }
           >
-            <div className="device-float"><div className="device-phone">
-            <ImageAsset
-              src={"/assets/media/" + p.image}
-              alt={
-                ru
-                  ? `Реальный интерфейс ${p.name}${p.id === "kom17" ? " с демонстрационными данными" : ""}`
-                  : `Actual ${p.name} interface${p.id === "kom17" ? " with fictional data" : ""}`
-              }
-              width={p.id === "kom17" ? 1148 : 590}
-              height={p.id === "kom17" ? 1824 : 1280}
-              loading="lazy"
-            />
-            </div></div>
+            <div className="device-float">
+              <img
+                src={`/assets/media/devices/iphone-${p.id}.webp`}
+                alt={ru ? `Интерфейс ${p.name} на iPhone 15 Pro` : `${p.name} interface on iPhone 15 Pro`}
+                className="portrait"
+                width="460"
+                height="990"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <span>
               {ru ? "Открыть полный экран" : "View full screenshot"}
               <MoveUpRight size={16} />

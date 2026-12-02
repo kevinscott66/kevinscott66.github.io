@@ -205,6 +205,9 @@ export function App({ initialLang = "en" }) {
           dobropalm
         </a>
         <span>COREVERSE · 2026</span>
+        <a className="device-credits" href="/assets/media/devices/credits.html">
+          {ru ? "Фото устройств" : "Device photos"}
+        </a>
         <Out href="https://github.com/kevinscott66">GitHub</Out>
         <button className="mode" onClick={() => setSimple(!simple)}>
           {simple
