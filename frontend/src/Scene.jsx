@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { ImageAsset } from "./components/ImageAsset.jsx";
 import { smoothRange } from "./camera-path.js";
 
 /** Real device silhouettes and existing product captures, available before hydration. */
@@ -57,23 +56,29 @@ export function Scene({ still }) {
   return (
     <div ref={host} className="hero-objects" aria-hidden="true">
       <div className="laptop-flight">
-        <div className="device-float laptop">
-          <div className="laptop-lid">
-            <div className="laptop-camera" />
-            <ImageAsset src="/assets/media/agent.webp" alt="Agent dashboard on a laptop" loading="eager" fetchPriority="high" sizes="(max-width: 700px) 260px, 480px" />
-          </div>
-          <div className="laptop-base">
-            <div className="laptop-keys">{Array.from({ length: 60 }, (_, i) => <i key={i} />)}</div>
-            <div className="laptop-trackpad" />
-          </div>
-        </div>
+        <img
+          className="device-float"
+          src="/assets/media/devices/macbook-agent.webp"
+          srcSet="/assets/media/devices/macbook-agent-480.webp 480w, /assets/media/devices/macbook-agent.webp 960w"
+          sizes="(max-width: 700px) 65vw, 35vw"
+          width="960"
+          height="920"
+          alt="MacBook Pro"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
       <div className="phone-flight">
-        <div className="device-float hero-phone">
-          <div className="device-phone">
-            <ImageAsset src="/assets/media/airchat-profile.jpg" alt="AirChat profile on a phone" loading="eager" sizes="150px" />
-          </div>
-        </div>
+        <img
+          className="device-float hero-phone portrait"
+          src="/assets/media/devices/iphone-airchat-240.webp"
+          width="240"
+          height="516"
+          alt="iPhone 15 Pro"
+          loading="eager"
+          decoding="async"
+        />
       </div>
     </div>
   );

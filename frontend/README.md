@@ -1,6 +1,6 @@
 # COREVERSE frontend
 
-The portfolio is prerendered into the existing English `/` and Russian `/ru/` pages. GitHub Pages serves committed HTML and assets; Node is only needed to rebuild. All content and project links are available before JavaScript. React hydrates controls and adds scroll-linked CSS device motion. Laptop and phone geometry and real screenshots are prerendered; no WebGL, scene download, generated artwork or loading screen is required. Reduced motion and the pause control retain the same static devices.
+The portfolio is prerendered into the existing English `/` and Russian `/ru/` pages. GitHub Pages serves committed HTML and assets; Node is only needed to rebuild. All content and project links are available before JavaScript. React hydrates controls and adds scroll-linked CSS device motion. Photographs of the MacBook Pro and iPhone 15 Pro with actual interface captures are prerendered; no WebGL, scene download, generated artwork or loading screen is required. Reduced motion and the pause control retain the same static devices.
 
 ## Rebuild
 
@@ -17,7 +17,7 @@ python3 tools/check_site.py
 python3 tools/test_site.py
 ```
 
-`src/projects.js` owns portfolio project text and links. Components own the page sections; `Scene.jsx` owns the prerendered devices and disposable scroll/visibility observers; `styles.css` owns physical silhouettes and CSS motion. The first laptop image loads eagerly with high priority; the companion phone is eager, and chapter images remain lazy. Motion pauses offscreen and in hidden tabs. `camera-path.js` retains the interpolation utilities from the earlier scene; only `smoothRange` is needed by the current renderer. `templates/` preserves canonical and translated metadata. Do not edit generated homepage bodies or hashed bundles directly.
+`src/projects.js` owns portfolio project text and links. Components own the page sections; `Scene.jsx` owns the prerendered devices and disposable scroll/visibility observers; `styles.css` owns positioning and CSS motion. The first laptop image loads eagerly with high priority; the companion phone is eager, and chapter images remain lazy. Motion pauses offscreen and in hidden tabs. `camera-path.js` retains the interpolation utilities from the earlier scene; only `smoothRange` is needed by the current renderer. `templates/` preserves canonical and translated metadata. Do not edit generated homepage bodies or hashed bundles directly.
 
 ## Agent demo
 
