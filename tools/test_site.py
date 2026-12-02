@@ -69,6 +69,23 @@ class PublicationChecks(unittest.TestCase):
             p.feed((self.root / relative).read_text())
             self.assertTrue({'agent','airchat','kom17','vahtahoz','viora','sloyra','vedomost','delabs','demos','services','collaboration'} <= set(p.ids))
 
+    def test_first_view_devices_do_not_wait_for_javascript(self):
+        import re
+        for relative in ('index.html', 'ru/index.html'):
+            html = (self.root / relative).read_text()
+            hero = html.split('class="hero-objects"', 1)[1].split('class="hero-copy"', 1)[0]
+            self.assertEqual(len(re.findall(r'<img[^>]*loading="eager"', hero)), 2)
+            self.assertIn('fetchPriority="high"', hero)
+            self.assertIn('laptop-base', hero)
+            self.assertIn('device-phone', hero)
+            self.assertNotIn('scene-loading', html)
+
+    def test_home_javascript_stays_within_device_experience_budget(self):
+        import json
+        manifest = json.loads((self.root / 'assets/coreverse/.vite/manifest.json').read_text())
+        scripts = [entry['file'] for entry in manifest.values() if entry['file'].endswith('.js')]
+        self.assertLess(sum((self.root / 'assets/coreverse' / file).stat().st_size for file in scripts), 300_000)
+
     def test_wrong_translation_target(self):
         self.replace('index.html', 'hreflang="ru" href="https://dobropalm.tech/ru/"',
                      'hreflang="ru" href="https://dobropalm.tech/"')

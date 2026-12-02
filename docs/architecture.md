@@ -1,6 +1,6 @@
 # Portfolio architecture and editorial rules
 
-The website is a static GitHub Pages tree. There is no application backend. The COREVERSE homepages have an optional local build that prerenders committed HTML and interactive assets; publishing still serves ready files from Git. English routes are rooted at `/`; Russian equivalents use `/ru/`. Each of the three cases has its own directory and `index.html`. Case-page CSS remains in `assets/site.css`; COREVERSE uses a separate hashed stylesheet. No JavaScript is required for reading content, opening project links or language switching. JavaScript powers filtering, mobile menu and optional 3D.
+The website is a static GitHub Pages tree. There is no application backend. The COREVERSE homepages have an optional local build that prerenders committed HTML and interactive assets; publishing still serves ready files from Git. English routes are rooted at `/`; Russian equivalents use `/ru/`. Each of the three cases has its own directory and `index.html`. Case-page CSS remains in `assets/site.css`; COREVERSE uses a separate hashed stylesheet. No JavaScript is required for reading content, opening project links or language switching. JavaScript powers filtering, mobile menu and optional device motion.
 
 The `/demos/vedomost/` link is served by a separate Cloudflare Worker route. It has no static app copy in this repository. Its deployment and runtime are owned by [the Vedomost source repository](https://github.com/kevinscott66/vedomost/blob/main/docs/cloud-deployment.md). The offline link checker lists this exact externally hosted path; other internal paths still require a local file.
 
@@ -173,3 +173,13 @@ Browser verification covers all six cases at320/390/834/1440pixels, mobile menu 
 Home project text remains owned by `frontend/src/projects.js`; About and collaboration copy stay in their components. Descriptions distinguish product behaviour, the owner's requirements/interface/scenario work, substantial AI implementation, and material demo limitations. Project stacks are not presented as independent professional skills. Case contribution blocks follow the same rule; architectural diagrams and technical source evidence describe the project, not personal proficiency. No commercial employment, customer outcomes or measured impact are inferred from personal projects or fictional captures.
 
 Bilingual one-page resumes are `assets/resume-alexander-pavlovich-ru.pdf` and `assets/resume-alexander-pavlovich-en.pdf`, linked from About. Prior presentation PDF URLs are retained as historical assets for existing links. Resume authoring sources and personal career facts stay in private Career storage outside this public repository; no private profile is committed. Publication status belongs to CURRENT_STATE, not this editorial policy.
+
+## Immediate device experience — 2 December 2026
+
+The home scene now uses prerendered CSS device geometry: a laptop with the existing actual Agent desktop capture and a phone with the original AirChat capture. Chapter screenshots remain the original full-frame captures, inside phone bodies. No generated imagery or invented product UI is added. No claim is made that the device silhouettes are photographs or scanned hardware.
+
+The Three.js scene, environment generation and bloom passes are removed from delivery and the dependency tree. First-view geometry exists in HTML; its images load eagerly, with high priority on the laptop capture. Reading and images do not wait for hydration. Font faces use `font-display: swap`. The existing site layout, copy, links, screenshots, PDFs and demos are preserved.
+
+CSS owns low-amplitude floating motion; one scheduled animation frame batches geometry reads on scroll/resize and updates reversible transforms. IntersectionObserver and page visibility pause ambient motion offscreen/in hidden tabs. There is no continuous JavaScript render loop. Reduced-motion CSS applies before hydration, and a visible skip control and footer pause/resume control keep motion optional. Geometry updates use section positions, with no synthetic scroll interception.
+
+Payload and browser measurements are task-specific evidence, not live audience metrics. Publication still requires owner go on the reviewed commit under the shared access rules.

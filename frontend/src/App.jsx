@@ -1,26 +1,19 @@
 import { ContactAddress } from "./components/ContactAddress.jsx";
-import { SceneBoundary } from "./components/SceneBoundary.jsx";
+import { Scene } from "./Scene.jsx";
 import { About } from "./components/About.jsx";
 import { Evidence } from "./components/Evidence.jsx";
 import { ProjectGallery } from "./components/ProjectGallery.jsx";
 import { ProjectJourney } from "./components/ProjectJourney.jsx";
 import { Out } from "./components/Out.jsx";
-import { useState, useEffect, useCallback, lazy, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { ArrowUpRight, ArrowRight, Menu, X, ArrowDown } from "lucide-react";
-const Scene = lazy(() =>
-  import("./Scene.jsx").then((m) => ({ default: m.Scene })),
-);
 import { mainProjects } from "./projects.js";
-import { ImageAsset } from "./components/ImageAsset.jsx";
 export function App({ initialLang = "en" }) {
   const [lang] = useState(initialLang),
     [menu, setMenu] = useState(false),
     [filter, setFilter] = useState("all"),
-    [simple, setSimple] = useState(false),
-    [failed, setFailed] = useState(false),
-    [ready, setReady] = useState(false);
+    [simple, setSimple] = useState(false);
   const ru = lang === "ru";
-  const fail = useCallback(() => setFailed(true), []);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = ru
@@ -28,7 +21,6 @@ export function App({ initialLang = "en" }) {
       : "DOBROPALM — COREVERSE · Alexander Pavlovich";
   }, [lang, ru]);
   useEffect(() => {
-    setReady(true);
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setSimple(mq.matches);
     change();
@@ -92,31 +84,9 @@ export function App({ initialLang = "en" }) {
         {menu && <nav className="mobile-menu">{nav()}</nav>}
       </header>
       <main id="main">
-        <div
-          className={`journey ${!ready || simple || failed ? "simple" : ""}`}
-        >
-          {ready && !simple && !failed && (
-            <SceneBoundary onFailure={fail}>
-              <Suspense
-                fallback={
-                  <div className="scene-loading" role="status">
-                    {ru ? "Подготавливаю 3D…" : "Preparing 3D…"}
-                  </div>
-                }
-              >
-                <Scene still={false} onFailure={fail} />
-              </Suspense>
-            </SceneBoundary>
-          )}
+        <div className={`journey ${simple ? "simple" : ""}`}>
           <section className="hero" id="top">
-            <div className="hero-art-fallback" aria-hidden="true">
-              <ImageAsset
-                src="/assets/media/agent-dashboard.jpg"
-                alt="Agent"
-                loading="lazy"
-                sizes="220px"
-              />
-            </div>
+            <Scene still={simple} />
             <div className="hero-copy">
               <h1>
                 {ru ? (
@@ -150,15 +120,8 @@ export function App({ initialLang = "en" }) {
                 </a>
               </div>
               <button className="skip-experience" onClick={skip}>
-                {ru ? "Пропустить 3D" : "Skip experience"}
+                {ru ? "К проектам без анимации" : "Skip animation"}
               </button>
-              {failed && (
-                <p className="fallback-notice">
-                  {ru
-                    ? "3D недоступно. Все проекты доступны ниже."
-                    : "3D is unavailable. All projects are available below."}
-                </p>
-              )}
             </div>
             <nav
               className="world-nav"
@@ -246,11 +209,11 @@ export function App({ initialLang = "en" }) {
         <button className="mode" onClick={() => setSimple(!simple)}>
           {simple
             ? ru
-              ? "Включить 3D"
-              : "Enable 3D"
+              ? "Включить анимацию"
+              : "Enable animation"
             : ru
-              ? "Обычный режим"
-              : "Simple mode"}
+              ? "Остановить анимацию"
+              : "Pause animation"}
         </button>
       </footer>
     </>
