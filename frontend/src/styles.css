@@ -464,6 +464,17 @@ em {
   object-fit: contain;
   transition: transform 0.5s;
 }
+.other-project {
+  display: block;
+}
+.other-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--cyan);
+  font-size: 12px;
+}
 .other-project:hover img {
   transform: scale(1.04);
 }

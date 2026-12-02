@@ -183,3 +183,9 @@ The Three.js scene, environment generation and bloom passes are removed from del
 CSS owns low-amplitude floating motion; one scheduled animation frame batches geometry reads on scroll/resize and updates reversible transforms. IntersectionObserver and page visibility pause ambient motion offscreen/in hidden tabs. There is no continuous JavaScript render loop. Reduced-motion CSS applies before hydration, and a visible skip control and footer pause/resume control keep motion optional. Geometry updates use section positions, with no synthetic scroll interception.
 
 Payload and browser measurements are task-specific evidence, not live audience metrics. Publication still requires owner go on the reviewed commit under the shared access rules.
+
+## Домашнее мороженое
+
+The portfolio links to the standalone [ice cream storefront demo](https://github.com/kevinscott66/icecream-storefront-demo). The deployed snapshot at `/demos/icecream/` mirrors that repository's `site/` plus its font license notices. Refresh those files as a unit from a reviewed public revision. The portfolio screenshot comes from the same demo.
+
+The demo keeps the storefront carousel, product cards, cart and checkout. Its catalog and prices are examples. Cart state lives in memory and the receipt is rendered locally. The HTML policy blocks external requests and form submissions. The production backend, seller tooling, contacts and project history are outside this demo.
