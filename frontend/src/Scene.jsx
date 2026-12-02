@@ -58,8 +58,8 @@ export function Scene({ still }) {
       <div className="laptop-flight">
         <img
           className="device-float"
-          src="/assets/media/devices/macbook-agent.webp"
-          srcSet="/assets/media/devices/macbook-agent-480.webp 480w, /assets/media/devices/macbook-agent.webp 960w"
+          src="/assets/media/devices/macbook-agent-detail.webp"
+          srcSet="/assets/media/devices/macbook-agent-detail-480.webp 480w, /assets/media/devices/macbook-agent-detail.webp 960w"
           sizes="(max-width: 700px) 65vw, 35vw"
           width="960"
           height="920"
@@ -72,7 +72,7 @@ export function Scene({ still }) {
       <div className="phone-flight">
         <img
           className="device-float hero-phone portrait"
-          src="/assets/media/devices/iphone-airchat-240.webp"
+          src="/assets/media/devices/iphone-airchat-detail-240.webp"
           width="240"
           height="516"
           alt="iPhone 15 Pro"
