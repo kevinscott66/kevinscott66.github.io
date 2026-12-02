@@ -1,3 +1,4 @@
+import { IPhone } from "./components/IPhone.jsx";
 import { useEffect, useRef } from "react";
 import { smoothRange } from "./camera-path.js";
 
@@ -70,15 +71,9 @@ export function Scene({ still }) {
         />
       </div>
       <div className="phone-flight">
-        <img
-          className="device-float hero-phone portrait"
-          src="/assets/media/devices/iphone-airchat-front-240.webp"
-          width="240"
-          height="516"
-          alt="iPhone 15 Pro"
-          loading="eager"
-          decoding="async"
-        />
+        <div className="device-float hero-phone">
+          <IPhone project="airchat" alt="iPhone 15 Pro" compact />
+        </div>
       </div>
     </div>
   );
