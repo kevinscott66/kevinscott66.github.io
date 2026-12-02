@@ -186,6 +186,6 @@ Payload and browser measurements are task-specific evidence, not live audience m
 
 ## Домашнее мороженое
 
-The portfolio links to the standalone [ice cream storefront demo](https://github.com/kevinscott66/icecream-storefront-demo). The deployed snapshot at `/demos/icecream/` mirrors that repository's `site/` plus its font license notices. Refresh those files as a unit from a reviewed public revision. The portfolio screenshot comes from the same demo.
+The project card opens `/demos/icecream/` with the same single arrow as other cards. The demo footer links to the standalone [ice cream storefront source](https://github.com/kevinscott66/icecream-storefront-demo). The deployed snapshot at `/demos/icecream/` mirrors that repository's `site/` plus its font license notices. Refresh those files as a unit from a reviewed public revision. The portfolio screenshot comes from the same demo.
 
 The demo keeps the storefront carousel, product cards, cart and checkout. Its catalog and prices are examples. Cart state lives in memory and the receipt is rendered locally. The HTML policy blocks external requests and form submissions. The production backend, seller tooling, contacts and project history are outside this demo.

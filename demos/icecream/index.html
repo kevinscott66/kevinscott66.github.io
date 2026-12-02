@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f6dfe4"><meta name="description" content="Домашнее мороженое по предзаказу. Выберите мороженое, желаемую дату и способ получения.">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./storefront.css"><title>Домашнее мороженое · Демо витрины</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./storefront-desktop.css" media="(width >= 860px)"><link rel="stylesheet" href="./storefront-mobile.css" media="(width < 860px)"><link rel="stylesheet" href="./demo.css"><title>Домашнее мороженое · Демо витрины</title>
 </head>
 <body class="storefront">
   <a class="skip" href="#main">К выбору мороженого</a>
   <div class="preview-notice" id="mode-notice">Демо витрины · заказы и оплата отключены</div>
   <header class="header shop-header">
     <a class="brand shop-brand" href="./" aria-label="Домашнее мороженое, на главную"><span class="brand-hand">Домашнее</span><span class="brand-type">мороженое</span></a>
-    <nav aria-label="О магазине"><button id="open-how" class="nav-link">Как заказать</button></nav>
+    <nav aria-label="О магазине"><button id="open-how" class="nav-link">Как заказать</button><button type="button" class="nav-link" data-delivery>Получение</button></nav>
     <button class="cart-trigger" id="open-cart" aria-controls="cart-dialog"><span>Корзина</span><b id="cart-count">0</b></button>
   </header>
   <div class="color-world" aria-hidden="true"><div class="color-layer active" id="color-a"></div><div class="color-layer" id="color-b"></div></div>
@@ -28,8 +28,28 @@
       <div class="browse-controls"><div class="flavor-switcher" id="flavor-switcher" role="group" aria-label="Виды мороженого"></div><div class="shopping-row"><div class="quantity-picker" role="group" aria-label="Количество"><button id="selected-minus" aria-label="Уменьшить количество">−</button><output id="selected-quantity" aria-live="polite" aria-label="Количество">1</output><button id="selected-plus" aria-label="Увеличить количество">+</button></div><button class="add-hero" id="add-hero" disabled>В корзину <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><div class="flavor-arrows"><button id="prev-flavor" class="round-arrow" aria-label="Предыдущий вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><span class="swipe-hint"><span class="mobile-hint">Листайте свайпом</span><span class="desktop-hint">Перетаскивайте или листайте стрелками</span></span><button id="next-flavor" class="round-arrow" aria-label="Следующий вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
     </section>
   </main>
-  <footer class="footer shop-footer"><p class="source-note">Цены и условия в демо условные.</p></footer>
+  <footer class="footer shop-footer">
+    <div class="footer-top">
+      <nav class="footer-contact-links" aria-label="О витрине">
+        <button type="button" class="nav-link" data-how>Как заказать</button>
+        <button type="button" class="nav-link" data-delivery>Получение</button>
+      </nav>
+      <p class="source-note">Цены и вес указаны для примера.</p>
+    </div>
+    <div class="footer-tools demo-footer-tools">
+      <details class="footer-documents">
+        <summary>О демоверсии</summary>
+        <p>Витрина показывает выбор вкуса, корзину и оформление. Данные не отправляются.</p>
+      </details>
+      <a href="https://github.com/kevinscott66/icecream-storefront-demo" target="_blank" rel="noopener noreferrer">Исходники на GitHub</a>
+    </div>
+  </footer>
   <dialog id="how-dialog" class="product-dialog"><button class="close-dialog" aria-label="Закрыть" data-close>×</button><h2>Как оформить предзаказ</h2><ol class="how-list"><li>Выберите вкус и количество.</li><li>Откройте корзину, выберите дату и способ получения.</li><li>Посмотрите, как выглядит итог заявки. Демо заказа никуда не отправляет.</li></ol></dialog>
+  <dialog id="delivery-dialog" class="product-dialog demo-info-dialog">
+    <button class="close-dialog" aria-label="Закрыть" data-close>×</button>
+    <h2>Как получить заказ</h2>
+    <p>В корзине можно выбрать дату, самовывоз или доставку. В демо адрес не запрашивается, а выбранный способ показывается в итоговой карточке.</p>
+  </dialog>
   <dialog id="product-dialog" class="product-dialog"><button class="close-dialog" aria-label="Закрыть описание" data-close>×</button><div id="product-details"></div></dialog>
   <dialog id="cart-dialog" class="cart-dialog"><div class="drawer-head"><h2>Ваш предзаказ</h2><button class="close-dialog" aria-label="Закрыть корзину" data-close>×</button></div><div id="cart-content"></div><div id="checkout-content" hidden>
       <button id="back-to-cart" class="text-link">К корзине</button>
