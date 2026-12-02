@@ -1,3 +1,4 @@
+import { IPhone } from "./IPhone.jsx";
 import { mainProjects } from "../projects.js";
 import { Out } from "./Out.jsx";
 import { MoveUpRight, ArrowDown } from "lucide-react";
@@ -58,14 +59,9 @@ export function ProjectJourney({ lang, ru }) {
             }
           >
             <div className="device-float">
-              <img
-                src={`/assets/media/devices/iphone-${p.id}-front.webp`}
+              <IPhone
+                project={p.id}
                 alt={ru ? `Интерфейс ${p.name} на iPhone 15 Pro` : `${p.name} interface on iPhone 15 Pro`}
-                className="portrait"
-                width="460"
-                height="990"
-                loading="lazy"
-                decoding="async"
               />
             </div>
             <span>

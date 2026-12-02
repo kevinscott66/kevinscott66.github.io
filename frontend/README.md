@@ -1,6 +1,6 @@
 # COREVERSE frontend
 
-The portfolio is prerendered into the existing English `/` and Russian `/ru/` pages. GitHub Pages serves committed HTML and assets; Node is only needed to rebuild. All content and project links are available before JavaScript. React hydrates controls and adds scroll-linked CSS device motion. Photographs of the MacBook Pro and iPhone 15 Pro with actual interface captures are prerendered; no WebGL, scene download, generated artwork or loading screen is required. Reduced motion and the pause control retain the same static devices.
+The portfolio is prerendered into the existing English `/` and Russian `/ru/` pages. GitHub Pages serves committed HTML and assets; Node is only needed to rebuild. All content and project links are available before JavaScript. React hydrates controls and adds scroll-linked CSS device motion. A MacBook Pro photograph and a CSS 3D iPhone model with actual interface captures are prerendered; no WebGL, scene download, generated artwork or loading screen is required. Reduced motion and the pause control retain the same static devices.
 
 ## Rebuild
 
