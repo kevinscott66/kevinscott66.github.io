@@ -1411,3 +1411,43 @@ footer > a:not(.brand) {
 }
 .chapter .project-screen { width: min(100%, 310px); }
 .chapter .project-screen .device-float { transform-style: preserve-3d; }
+
+/* Quiet studio lighting follows the project palette without adding media requests. */
+.hero {
+  background:
+    radial-gradient(ellipse at 22% 55%, #19384d 0%, #14253b 26%, transparent 58%),
+    radial-gradient(ellipse at 38% 68%, #231936 0%, transparent 48%),
+    #080b14;
+}
+.chapter {
+  background:
+    radial-gradient(ellipse at 74% 52%, color-mix(in srgb, var(--project) 18%, #080b14), transparent 58%),
+    #080b14;
+}
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0 6% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--project) 27%, #080b14), transparent);
+  pointer-events: none;
+}
+.chapter-copy {
+  background: transparent;
+}
+@media (max-width: 700px) {
+  .hero {
+    background:
+      radial-gradient(ellipse 96% 36% at 36% 75%, #19384d 0%, #17273d 42%, transparent 94%),
+      radial-gradient(ellipse 80% 34% at 94% 80%, #261937, transparent 95%),
+      #080b14;
+  }
+  .chapter {
+    min-height: 0;
+    padding-block: 48px 80px;
+    gap: 24px;
+    background:
+      radial-gradient(ellipse 92% 43% at 52% 71%, color-mix(in srgb, var(--project) 19%, #080b14), transparent 96%),
+      #080b14;
+  }
+}
