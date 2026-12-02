@@ -72,7 +72,7 @@ export function Scene({ still }) {
       <div className="phone-flight">
         <img
           className="device-float hero-phone portrait"
-          src="/assets/media/devices/iphone-airchat-aligned-240.webp"
+          src="/assets/media/devices/iphone-airchat-front-240.webp"
           width="240"
           height="516"
           alt="iPhone 15 Pro"
