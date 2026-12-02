@@ -1280,9 +1280,9 @@ footer > a:not(.brand) {
   opacity: calc(1 - var(--flight));
   transition: transform 0.3s ease-out, opacity 0.2s ease-out;
 }
-.hero-phone { rotate: 5deg; }
+.hero-phone { transform: rotateY(-22deg) rotateZ(10deg); }
 .hero-objects img { display: block; width: 100%; height: auto; }
-.laptop-flight img { rotate: -5deg; }
+.laptop-flight img { transform: rotateX(7deg) rotateY(18deg) rotateZ(-8deg); }
 .device-credits { font-size: 11px; }
 .device-float { animation: device-drift 8s ease-in-out infinite paused; }
 .hero-phone { animation-name: phone-drift; animation-delay: -3s; }
