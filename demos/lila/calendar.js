@@ -86,7 +86,7 @@ function draw() {
    .split(" ")
    .map((s) => "<small>" + s + "</small>")
    .join("")}${grid}</div>
- ${bulk ? '<div class="row"><button class="link" onclick="selectDays(true)">Будни</button><button class="link" onclick="selectDays(false)">Весь месяц</button><button class="link" onclick="chosen.clear();draw()">Снять выбор</button></div>' : !editing ? "<small>Сиреневые дни доступны. Точка отмечает ваш выбор.</small>" : "<small>Точкой отмечены дни со свободным временем</small>"}
+ ${bulk ? '<div class="row"><button class="link" onclick="selectDays(true)">Будни</button><button class="link" onclick="selectDays(false)">Весь месяц</button><button class="link" onclick="chosen.clear();draw()">Снять выбор</button></div>' : !editing ? "<small>Точки показывают свободные дни. Выбранная дата выделена светлым.</small>" : "<small>Точкой отмечены дни со свободным временем</small>"}
  <p>${bulk ? "Выбрано дней: " + chosen.size : date ? dateLabel(date) : editing || days.some(d => schedule.has(d)) ? "Выберите день" : "В этом месяце свободных окон нет"}</p>
  <div id="options"></div>`;
   renderHours(date);
