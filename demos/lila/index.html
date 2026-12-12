@@ -5,7 +5,7 @@
     content="width=device-width, initial-scale=1"
   /><meta name="robots" content="noindex" /><meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'"
   /><title>Лила | Демо студии в Москве</title>
   <style>
     * {
@@ -446,5 +446,8 @@
       );
     }
   </script>
-  <script src="studio.js"></script>
+  <link rel="stylesheet" href="calendar.css" />
+  <dialog id="calendar" aria-labelledby="heading"></dialog>
+  <script src="calendar.js"></script>
+  <script src="studio.js?v=2"></script>
 </html>

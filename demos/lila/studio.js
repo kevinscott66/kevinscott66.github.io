@@ -67,24 +67,6 @@ function menu() {
 function price() {
   return data[k].services[selected][1] + (extra ? data[k].fee : 0);
 }
-function buttons(list, group) {
-  return (
-    '<div class="three">' +
-    list
-      .map(
-        (v, i) =>
-          '<button class="opt g' +
-          group +
-          '" onclick="' +
-          (group ? "time=" + i : "day=" + i + ";time=-1") +
-          ';update()">' +
-          v +
-          "</button>",
-      )
-      .join("") +
-    "</div>"
-  );
-}
 function book() {
   const d = data[k];
   slots = d.slots.filter((s) => s[0] >= dateISO() && s[1].length);
@@ -126,25 +108,23 @@ function book() {
           "</label>") +
       "<h2>Дата и время</h2>" +
       (slots.length
-        ? buttons(
-            slots.map((s) => dateLabel(s[0])),
-            0,
-          )
+        ? '<button class="opt" id="pick" onclick="openCalendar(false)"></button>'
         : "<p>Свободных окон пока нет</p>") +
-      '<div id="times"></div><button class="link" onclick="contact(true)">Не подходит время? В лист ожидания</button><div class="bar"><button id="next" class="cta" onclick="contact(false)"></button></div>',
+      '<button class="link" onclick="contact(true)">Не подходит время? В лист ожидания</button><div class="bar"><button id="next" class="cta" onclick="contact(false)"></button></div>',
   );
   update();
 }
 function update() {
   if (t) document.querySelector("#own").hidden = service !== 3;
-  document.querySelector("#times").innerHTML =
-    day < 0 ? "" : buttons(slots[day][1], 1);
-  Object.entries({ svc: selected, service, g0: day, g1: time }).forEach(
-    ([c, v]) =>
-      document.querySelectorAll("." + c).forEach((b, i) => {
-        b.classList.toggle("sel", v === i);
-        b.setAttribute("aria-pressed", v === i);
-      }),
+  const pick = document.querySelector("#pick");
+  if (pick)
+    pick.textContent =
+      time < 0 ? "Выбрать дату и время →" : when() + "   Изменить";
+  Object.entries({ svc: selected, service }).forEach(([c, v]) =>
+    document.querySelectorAll("." + c).forEach((b, i) => {
+      b.classList.toggle("sel", v === i);
+      b.setAttribute("aria-pressed", v === i);
+    }),
   );
   const b = document.querySelector("#next");
   b.disabled = day < 0 || time < 0;
@@ -224,13 +204,6 @@ function edit(action) {
   panel();
   scrollTo(0, y);
 }
-function addDate() {
-  edit((d) => {
-    let i = 1;
-    while (d.slots.some((s) => s[0] === dateISO(i))) i++;
-    d.slots.push([dateISO(i), ["12:00"]]);
-  });
-}
 function panel(message = "") {
   const d = draft[idx],
     num = 'type="number" min="0" max="999999"';
@@ -273,42 +246,11 @@ function panel(message = "") {
     '<button class="link" onclick="addService()">+ Добавить услугу</button><div class="row">' +
     field("Предоплата, ₽", d.deposit, "deposit", num) +
     (idx ? field("Снятие, ₽", d.fee, "fee", num) : "") +
-    "</div><h2>Свободные окна</h2><small>Укажите время начала каждого визита. Удалите дату, чтобы закрыть день.</small>" +
-    d.slots
-      .map(
-        ([date, ts], i) =>
-          "<article>" +
-          field(
-            "Дата",
-            date,
-            "slots[" + i + "][0]",
-            'type="date" min="' + dateISO() + '"',
-          ) +
-          ts
-            .map(
-              (v, j) =>
-                '<div class="row">' +
-                field(
-                  "Начало",
-                  v,
-                  "slots[" + i + "][1][" + j + "]",
-                  'type="time"',
-                ) +
-                '<button class="danger" onclick="edit(d=>d.slots[' +
-                i +
-                "][1].splice(" +
-                j +
-                ',1))">Убрать</button></div>',
-            )
-            .join("") +
-          '<div class="row"><button class="link" onclick="addTime(' +
-          i +
-          ')">+ Время</button><button class="danger" onclick="edit(d=>d.slots.splice(' +
-          i +
-          ',1))">Удалить дату</button></div></article>',
-      )
-      .join("") +
-    '<button class="link" onclick="addDate()">+ Добавить дату</button><p><button class="danger" onclick="resetDemo()">Вернуть исходный макет</button></p><div class="bar"><small id="status" role="status">' +
+    "</div><h2>Свободные окна</h2><small>Дней в расписании: " +
+    d.slots.length +
+    ". Свободных окон: " +
+    d.slots.reduce((a, s) => a + s[1].length, 0) +
+    '</small><button class="opt" onclick="openCalendar(true)">Открыть календарь →</button><p><button class="danger" onclick="resetDemo()">Вернуть исходный макет</button></p><div class="bar"><small id="status" role="status">' +
     message +
     '</small><button class="cta" onclick="save()">Сохранить изменения</button></div></div>';
 }
@@ -318,9 +260,6 @@ function addService() {
     .querySelectorAll("article input[maxlength]")
     .item(draft[idx].services.length - 1)
     .focus();
-}
-function addTime(i) {
-  edit((d) => d.slots[i][1].push(""));
 }
 function leave() {
   if (!dirty || confirm("Выйти без сохранения?")) location.hash = "";
