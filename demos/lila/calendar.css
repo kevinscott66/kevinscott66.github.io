@@ -1,0 +1,101 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: #211d27;
+  color: #fff;
+  border: 1px solid #534960;
+  border-radius: 22px;
+  width: min(430px, 96vw);
+  padding: 0 16px 16px;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #09070ccc;
+}
+dialog .top {
+  position: sticky;
+  top: 0;
+  background: #211d27;
+  z-index: 1;
+  padding: 8px 0;
+}
+dialog h2 {
+  margin: 0;
+  font-size: 20px;
+}
+dialog .row button {
+  min-width: 40px;
+}
+dialog .grid7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  margin: 10px 0;
+}
+.grid7 button {
+  min-height: 40px;
+  border-radius: 11px;
+  position: relative;
+  background: #302a37;
+}
+.grid7 button:disabled {
+  background: transparent;
+}
+.grid7 button.available {
+  color: #e6c6ff;
+  background: #483554;
+}
+.grid7 button.available:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  left: calc(50% - 2px);
+}
+dialog button[aria-pressed="true"] {
+  background: #dfbcff;
+  color: #24122e;
+}
+dialog .link {
+  font-size: 14px;
+}
+dialog input {
+  color-scheme: dark;
+  min-width: 0;
+  flex: 1;
+}
+dialog .three {
+  max-height: 190px;
+  overflow: auto;
+}
+dialog .cta {
+  margin-top: 10px;
+}
+dialog #error {
+  color: #ffb6bc;
+}
+dialog .row b {
+  text-transform: capitalize;
+}
+@media (max-width: 370px) {
+  dialog {
+    padding: 0 9px 10px;
+  }
+  .grid7 button {
+    min-height: 36px;
+  }
+}
+dialog .cta {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 12px 0 8px #211d27;
+}
+dialog .tabs button {padding: 8px 4px; font-size: 14px}
+dialog .top {z-index: 3}
+dialog #error:not(:empty) {padding: 8px}
