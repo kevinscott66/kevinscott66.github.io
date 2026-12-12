@@ -48,7 +48,13 @@ dialog .grid7 {
   color: #e6c6ff;
   background: #483554;
 }
-.grid7 button.available:after {
+dialog.client .grid7 button[aria-pressed="true"] {
+  background: #dfbcff;
+  color: #24122e;
+  font-weight: 650;
+}
+dialog:not(.client) .grid7 button.available::after,
+dialog.client .grid7 button[aria-pressed="true"]::after {
   content: "";
   position: absolute;
   bottom: 3px;
@@ -57,6 +63,12 @@ dialog .grid7 {
   border-radius: 50%;
   background: currentColor;
   left: calc(50% - 2px);
+}
+dialog.client .grid7 button[aria-pressed="true"]::after {
+  width: 6px;
+  height: 6px;
+  left: calc(50% - 3px);
+  bottom: 2px;
 }
 dialog button[aria-pressed="true"] {
   background: #dfbcff;
