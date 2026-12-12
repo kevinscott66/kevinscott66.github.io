@@ -186,10 +186,33 @@
     }
     details {
       border-bottom: 1px solid #38333e;
-      padding: 15px 0;
+    }
+    details p {
+      margin-top: 0;
     }
     summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
       cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: "";
+      flex: 0 0 16px;
+      height: 16px;
+      color: #dfbcff;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+    }
+    details[open] summary::after {
+      background-size: 100% 1.5px, 0 0;
     }
     label {
       display: block;
