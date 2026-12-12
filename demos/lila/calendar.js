@@ -2,11 +2,12 @@ const modal = document.querySelector("#calendar");
 let editing, bulk, month, chosen, hours, schedule;
 function openCalendar(admin) {
   editing = admin;
+  modal.classList.toggle("client", !admin);
   bulk = false;
   schedule = new Map(admin ? draft[idx].slots : slots);
   const start = admin ? dateISO() : slots[Math.max(day, 0)][0];
   month = new Date(start.slice(0, 7) + "-01T12:00");
-  chosen = new Set([start]);
+  chosen = new Set(admin || day >= 0 ? [start] : []);
   hours = admin ? [...(schedule.get(start) || [])] : [];
   draw();
   modal.showModal();
@@ -14,7 +15,7 @@ function openCalendar(admin) {
 }
 function changeMonth(offset) {
   month.setMonth(month.getMonth() + offset);
-  if (!bulk) {
+  if (editing && !bulk) {
     const prefix = iso(month).slice(0, 7);
     const first = Array.from(schedule.keys())
       .sort()
@@ -70,8 +71,9 @@ function draw() {
     month: "long",
     year: "numeric",
   });
-  const date = [...chosen][0];
-  const grid = monthDays()
+  const days = monthDays();
+  const date = editing ? [...chosen][0] : days.find(d => chosen.has(d));
+  const grid = days
     .map((d, i) => {
       const active = schedule.has(d);
       return `<button data-day="${d}" aria-label="${dateLabel(d)}${active ? ", есть окна" : ""}" class="${active ? "available" : ""}" aria-pressed="${chosen.has(d)}" ${d < dateISO() || (!editing && !active) ? "disabled" : ""} style="${i ? "" : "grid-column:" + (((month.getDay() + 6) % 7) + 1)}" onclick="selectDate('${d}')">${i + 1}</button>`;
@@ -84,13 +86,12 @@ function draw() {
    .split(" ")
    .map((s) => "<small>" + s + "</small>")
    .join("")}${grid}</div>
- ${bulk ? '<div class="row"><button class="link" onclick="selectDays(true)">Будни</button><button class="link" onclick="selectDays(false)">Весь месяц</button><button class="link" onclick="chosen.clear();draw()">Снять выбор</button></div>' : "<small>Точкой отмечены дни со свободным временем</small>"}
- <p>${bulk ? "Выбрано дней: " + chosen.size : date ? dateLabel(date) : editing ? "Выберите день" : "В этом месяце свободных окон нет"}</p>
+ ${bulk ? '<div class="row"><button class="link" onclick="selectDays(true)">Будни</button><button class="link" onclick="selectDays(false)">Весь месяц</button><button class="link" onclick="chosen.clear();draw()">Снять выбор</button></div>' : !editing ? "<small>Сиреневые дни доступны. Точка отмечает ваш выбор.</small>" : "<small>Точкой отмечены дни со свободным временем</small>"}
+ <p>${bulk ? "Выбрано дней: " + chosen.size : date ? dateLabel(date) : editing || days.some(d => schedule.has(d)) ? "Выберите день" : "В этом месяце свободных окон нет"}</p>
  <div id="options"></div>`;
-  renderHours();
+  renderHours(date);
 }
-function renderHours() {
-  const date = [...chosen][0];
+function renderHours(date) {
   const options = modal.querySelector("#options");
   if (!editing) {
     options.innerHTML =
