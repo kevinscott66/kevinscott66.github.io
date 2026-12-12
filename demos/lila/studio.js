@@ -59,7 +59,7 @@ const dateLabel = (s) =>
     month: "short",
   });
 const label = (s) =>
-  esc(s[0]) + "<small>" + money(s[1]) + ", " + s[2] + " мин</small>";
+  '<span class="service-name">' + esc(s[0]) + '</span> <small class="service-info">' + money(s[1]) + ", " + s[2] + " мин</small>";
 function menu() {
   selected = 0;
   return data[k].services.map((s) => "<p>" + label(s) + "</p>").join("");
