@@ -1,21 +1,450 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'"><title>Лила | Демо студии в Москве</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#100e13;color:#faf7ff;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:480px;margin:auto;padding:0 22px 32px;min-height:100svh;background:radial-gradient(ellipse 110% 330px at 85% 0,#352341,transparent),#17151a}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:80px;border-bottom:1px solid #ffffff20;margin-bottom:32px}strong{font:italic 36px Georgia;color:#e4caff}small,footer,p{color:#c3bbc9;font-size:15px}h1{font-size:33px;letter-spacing:-1.3px;line-height:1.13;margin:0 0 16px}h2{font-size:22px;letter-spacing:-.6px;margin:30px 0 14px}button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0}button{cursor:pointer;min-height:44px}button:focus-visible{outline:3px solid #dbb2ff}button:hover{filter:brightness(1.13)}.card{display:block;width:100%;text-align:left;background:#26222b;border-radius:20px;overflow:hidden;margin:16px 0}.card .row{padding:14px 18px;font-size:23px;font-weight:600}.arr{color:#e2c3ff;font-size:24px}.card small{display:block;font-weight:400;margin-top:3px;font-size:14px}svg{display:block;width:100%;height:auto}.hero{border-radius:16px;overflow:hidden}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid svg{border-radius:14px}footer{margin-top:30px;border-top:1px solid #ffffff25;padding-top:20px;font-size:14px}.link{color:#e0bbff;font-size:15px}.cta,.opt,input,textarea{width:100%;border-radius:13px;padding:14px 12px}.cta{background:#d6adff;color:#24122e;font-weight:650;margin-top:18px}.opt,input,textarea{border:1px solid #534a5a;margin:5px 0;text-align:left;background:#211e25}.sel{border-color:#d6adff;background:#392947}.opt small{display:block}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three button{text-align:center;padding:11px 0}.person{display:flex;align-items:center;gap:12px;margin:16px 0}.person svg{width:54px;border-radius:50%}details{border-bottom:1px solid #38333e;padding:15px 0}summary{cursor:pointer}label{display:block;margin:14px 0}input[type=checkbox]{width:auto;accent-color:#d6adff}blockquote{margin:0;padding:16px;background:#242029;border-radius:14px}textarea{resize:vertical}a{color:#d9b4ff}h1 em{font:italic 1.16em Georgia;color:#ddb6ff}.intro{margin:40px 0 26px}.bar{position:sticky;bottom:0;background:#17151a;padding:0 0 14px;z-index:2}.bar button{margin-top:12px}button[disabled]{opacity:.4}
-.three .service{padding:7px}.service svg{border-radius:8px}@media(max-height:760px){header{height:60px;margin-bottom:16px}.intro{font-size:27px;margin:17px 0}.card .row{padding:9px 14px}.card svg{max-height:18svh;object-fit:cover}.card{margin:12px 0}} </style><main></main><script>
-const main=document.querySelector('main'),names=['Тату','Маникюр'],photos=[[282,123,195,191],[23,123,197,191]]
-function pic(a,file=2,r=1){let [x,y,w,h]=a,s=file?502:550,t=file?900:980;return '<svg viewBox="'+[x,y+(h-w/r)/2,w,w/r].join(' ')+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="Lila'+file+'.webp" width="'+s+'" height="'+t+'" preserveAspectRatio="none"/></svg>'}
-const foot='<footer><span>Москва<br>ул. Лесная, 8</span><a href="https://yandex.ru/maps/?text=Москва%20Лесная%208" target="_blank" rel="noopener">На карте ↗</a></footer>'
-let k,t,step,service,day,time,extra,idea
-function show(body){main.innerHTML='<header><strong>Лила</strong>'+(k==null?'<small>Демо студии в Москве</small>':'<button class="link" onclick="home()">Сменить направление</button>')+'</header>'+body+foot;scrollTo(0,0)}
-function home(){k=null;show('<h1 class="intro">Что вас <em>интересует?</em></h1>'+names.map((n,i)=>'<button class="card" onclick="openDir('+i+')">'+pic(photos[i],2,2.38)+'<span class="row"><span>'+n+'<small>'+(i?'Выбрать услугу и время':'Выбрать эскиз или предложить свой')+'</small></span><span class="arr">→</span></span></button>').join(''))}
-function openDir(i){k=i;t=!i;day=time=-1;service=0;extra=false;idea=false;profile()}
-const price=()=>t?0:2500+(extra?300:0)+(service?300:0)
-function profile(){show('<h1>'+names[k]+'</h1><div class="hero">'+pic(photos[k],2,1.8)+'</div><div class="person">'+pic(t?[157,614,84,84]:[26,614,84,84],0)+'<div><b>'+(t?'Ника':'Лиза')+'</b><br><small>'+(t?'Тату-мастер':'Мастер маникюра')+'</small></div></div>'+(t?'<div class="row">Мини-тату <b>от 5 000 ₽</b></div><p>На бесплатной консультации обсудим рисунок, размер и точную стоимость.</p>':'<div class="row">Маникюр с покрытием <b>2 500 ₽</b></div><p>90 минут. Снятие и дизайн можно добавить при записи.</p>')+'<button class="cta" onclick="book()">'+(t?'Выбрать эскиз или прислать свой':'Выбрать услугу и время')+'</button><h2>'+(t?'Татуировки Ники':'Работы Лизы')+'</h2><div class="grid">'+[109,235].map(y=>pic([t?422:302,y,102,102],0)).join('')+'</div><h2>Отзыв</h2><blockquote>'+(t?'«Ника помогла подобрать размер веточки. На руке рисунок смотрится очень тонко».':'«Лиза сохранила длину и подобрала именно тот лиловый оттенок, который я хотела».')+'</blockquote><h2>Частые вопросы</h2>'+ (t?[['Можно прийти со своим рисунком?','Да, прикрепите его при записи на консультацию.'],['Когда будет известна цена?','Ника назовёт стоимость после обсуждения размера и деталей.']]:[['Как добавить снятие?','Отметьте снятие при выборе услуги. Стоимость увеличится на 300 ₽.'],['Какой размер предоплаты?','500 ₽. Остаток оплачивается после визита.']]).map(([a,b])=>'<details><summary>'+a+'</summary><p>'+b+'</p></details>').join('')+'<button class="cta" onclick="book()">'+(t?'Записаться на консультацию':'Выбрать время')+'</button>')}
-const days=['10 мая','11 мая','12 мая'],times=['10:00','14:00','16:00']
-function book(){show('<button class="link" onclick="profile()">← '+names[k]+'</button><h1>'+(t?'Консультация':'Запись на маникюр')+'</h1><small>'+(t?'Ника, бесплатно':'Лиза, маникюр с покрытием')+'</small>'+(t?'<h2>Выберите эскиз</h2><div class="three">'+[275,350,425].map((x,i)=>'<button aria-label="'+['Бабочка','Змея','Роза'][i]+'" class="opt service" onclick="choose('+i+')">'+pic([x,434,60,60])+'</button>').join('')+'</div><button class="opt service" onclick="choose(3)">Своя идея</button><div id="own"><label>Рисунок или фото<input type="file" accept="image/*"></label></div><textarea placeholder="Размер, место на теле и пожелания"></textarea>':'<h2>Услуга</h2><button class="opt service" onclick="choose(0)">Однотонное покрытие <small>2 500 ₽</small></button><button class="opt service" onclick="choose(1)">С простым дизайном <small>2 800 ₽</small></button><label><input type="checkbox" '+(extra?'checked':'')+' onchange="extra=this.checked;update()"> Снятие покрытия за 300 ₽</label>')+'<h2>Дата и время</h2>'+[days,times].map((arr,j)=>'<div class="three">'+arr.map((a,i)=>'<button class="opt g'+j+'" onclick="'+(j?'time='+i:'day='+i+';time=-1')+';update()">'+a+'</button>').join('')+'</div>').join('')+'<button class="link" onclick="contact(true)">Не подходит время? В лист ожидания</button><div class="bar"><button id="next" class="cta" onclick="contact(false)"></button></div>');choose(service)}
-function choose(i){service=i;if(t)document.querySelector('#own').hidden=i!==3;update()}
-function update(){[service,day,time].forEach((v,j)=>document.querySelectorAll(['.service','.g0','.g1'][j]).forEach((b,i)=>{b.classList.toggle('sel',v===i);b.setAttribute('aria-pressed',v===i)}));let b=document.querySelector('#next');b.disabled=day<0||time<0;b.textContent=(b.disabled?'Выберите дату и время':'Продолжить')+(t?'':' за '+price().toLocaleString('ru')+' ₽')}
-function contact(wait){show('<button class="link" onclick="book()">← Назад</button><h1>'+(wait?'Лист ожидания':'Проверьте запись')+'</h1><p>'+(t?'Консультация с Никой, бесплатно':'Маникюр у Лизы, '+price()+' ₽')+'</p><p>'+(t?['Бабочка','Змея','Роза','Своя идея'][service]:(service?'С простым дизайном':'Однотонное покрытие')+(extra?', со снятием':''))+'</p><h2>'+(wait?'Когда вам удобно?':days[day]+', '+times[time])+'</h2>'+(wait?'<textarea placeholder="Удобные дни и время"></textarea>':t?'':'<p>Предоплата 500 ₽<br>На месте '+(price()-500)+' ₽<br>Бесплатная отмена за 24 часа</p>')+'<label>Имя<input autocomplete="off"></label><label>Телефон<input type="tel" autocomplete="off"></label><small>Это макет. Используйте вымышленные данные. Данные не отправляются, оплата не проводится.</small><button class="cta" onclick="done('+wait+')">'+(wait?'Встать в лист ожидания':t?'Подтвердить консультацию':'Подтвердить запись')+'</button>')}
-function done(wait){show('<small>Предпросмотр подтверждения</small><h1>'+(wait?'Вы в листе ожидания':'Вы записаны')+'</h1><p>'+names[k]+'</p><p>'+(t?['Бабочка','Змея','Роза','Своя идея'][service]:(service?'С простым дизайном':'Однотонное покрытие')+(extra?', со снятием':''))+'</p><h2>'+(wait?'Сообщим, когда появится место':days[day]+', '+times[time])+'</h2><button class="cta" onclick="book()">Изменить выбор</button>')}
-home()
-</script></html>
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="robots" content="noindex" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'"
+  /><title>Лила | Демо студии в Москве</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #100e13;
+      color: #faf7ff;
+      font:
+        16px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 480px;
+      margin: auto;
+      padding: 0 22px 32px;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 110% 330px at 85% 0, #352341, transparent),
+        #17151a;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      height: 80px;
+      border-bottom: 1px solid #ffffff20;
+      margin-bottom: 32px;
+    }
+    strong {
+      font: italic 36px Georgia;
+      color: #e4caff;
+    }
+    small,
+    footer,
+    p {
+      color: #c3bbc9;
+      font-size: 15px;
+    }
+    h1 {
+      font-size: 33px;
+      letter-spacing: -1.3px;
+      line-height: 1.13;
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.6px;
+      margin: 30px 0 14px;
+    }
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+    button {
+      cursor: pointer;
+      min-height: 44px;
+    }
+    button:focus-visible {
+      outline: 3px solid #dbb2ff;
+    }
+    button:hover {
+      filter: brightness(1.13);
+    }
+    .card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #26222b;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .card .row {
+      padding: 14px 18px;
+      font-size: 23px;
+      font-weight: 600;
+    }
+    .arr {
+      color: #e2c3ff;
+      font-size: 24px;
+    }
+    .card small {
+      display: block;
+      font-weight: 400;
+      margin-top: 3px;
+      font-size: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid svg {
+      border-radius: 14px;
+    }
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid #ffffff25;
+      padding-top: 20px;
+      font-size: 14px;
+    }
+    .link {
+      color: #e0bbff;
+      font-size: 15px;
+    }
+    .cta,
+    .opt,
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 13px;
+      padding: 14px 12px;
+    }
+    .cta {
+      background: #d6adff;
+      color: #24122e;
+      font-weight: 650;
+      margin-top: 18px;
+    }
+    .opt,
+    input,
+    textarea {
+      border: 1px solid #534a5a;
+      margin: 5px 0;
+      text-align: left;
+      background: #211e25;
+    }
+    .sel {
+      border-color: #d6adff;
+      background: #392947;
+    }
+    .opt small {
+      display: block;
+    }
+    .three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .three button {
+      text-align: center;
+      padding: 11px 0;
+    }
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .person svg {
+      width: 54px;
+      border-radius: 50%;
+    }
+    details {
+      border-bottom: 1px solid #38333e;
+      padding: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    label {
+      display: block;
+      margin: 14px 0;
+    }
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: #d6adff;
+    }
+    blockquote {
+      margin: 0;
+      padding: 16px;
+      background: #242029;
+      border-radius: 14px;
+    }
+    textarea {
+      resize: vertical;
+    }
+    a {
+      color: #d9b4ff;
+    }
+    h1 em {
+      font: italic 1.16em Georgia;
+      color: #ddb6ff;
+    }
+    .intro {
+      margin: 40px 0 26px;
+    }
+    .bar {
+      position: sticky;
+      bottom: 0;
+      background: #17151a;
+      padding: 0 0 14px;
+      z-index: 2;
+    }
+    .bar button {
+      margin-top: 12px;
+    }
+    button[disabled] {
+      opacity: 0.4;
+    }
+    .three .service {
+      padding: 7px;
+    }
+    .service svg {
+      border-radius: 8px;
+    }
+    @media (max-height: 760px) {
+      header {
+        height: 60px;
+        margin-bottom: 16px;
+      }
+      .intro {
+        font-size: 27px;
+        margin: 17px 0;
+      }
+      .card .row {
+        padding: 9px 14px;
+      }
+      .card svg {
+        max-height: 18svh;
+        object-fit: cover;
+      }
+      .card {
+        margin: 12px 0;
+      }
+    }
+    .three {
+      grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tabs button {
+      text-align: center;
+    }
+    .admin input {
+      min-width: 0;
+    }
+    .admin label {
+      flex: 1;
+      min-width: 0;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .admin article {
+      background: #242029;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .admin h2 {
+      margin-top: 24px;
+    }
+    .admin .row {
+      flex-wrap: wrap;
+    }
+    .danger {
+      color: #ffb6bc;
+    }
+    .admin a {
+      text-decoration: none;
+    }
+    .admin .bar {
+      padding: 10px 0;
+    }
+    .admin .bar button {
+      margin: 0;
+    }
+    .admin small {
+      display: block;
+    }
+    .admin input {
+      color-scheme: dark;
+    }
+    .admin input:invalid {
+      border-color: pink;
+    }
+    main {
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <main></main>
+  <script>
+    const main = document.querySelector("main"),
+      names = ["Тату", "Маникюр"],
+      photos = [
+        [282, 123, 195, 191],
+        [23, 123, 197, 191],
+      ];
+    function pic(a, file = 2, r = 1) {
+      let [x, y, w, h] = a,
+        s = file ? 502 : 550,
+        t = file ? 900 : 980;
+      return (
+        '<svg viewBox="' +
+        [x, y + (h - w / r) / 2, w, w / r].join(" ") +
+        '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="Lila' +
+        file +
+        '.webp" width="' +
+        s +
+        '" height="' +
+        t +
+        '" preserveAspectRatio="none"/></svg>'
+      );
+    }
+    const foot =
+      '<footer><span>Москва<br>ул. Лесная, 8</span><a href="https://yandex.ru/maps/?text=Москва%20Лесная%208" target="_blank" rel="noopener">На карте ↗</a></footer><p style="text-align:center"><a href="#admin">Демо для мастера</a></p>';
+    let k, t, step, service, day, time, extra, idea;
+    function show(body) {
+      main.innerHTML =
+        "<header><strong>Лила</strong>" +
+        (k == null
+          ? "<small>Демо студии в Москве</small>"
+          : '<button class="link" onclick="home()">Сменить направление</button>') +
+        "</header>" +
+        body +
+        foot;
+      scrollTo(0, 0);
+    }
+    function home() {
+      k = null;
+      show(
+        '<h1 class="intro">Что вас <em>интересует?</em></h1>' +
+          names
+            .map(
+              (n, i) =>
+                '<button class="card" onclick="openDir(' +
+                i +
+                ')">' +
+                pic(photos[i], 2, 2.38) +
+                '<span class="row"><span>' +
+                n +
+                "<small>" +
+                (i
+                  ? "Выбрать услугу и время"
+                  : "Выбрать эскиз или предложить свой") +
+                '</small></span><span class="arr">→</span></span></button>',
+            )
+            .join(""),
+      );
+    }
+    function openDir(i) {
+      k = i;
+      t = !i;
+      day = time = -1;
+      service = 0;
+      extra = false;
+      idea = false;
+      profile();
+    }
+    function profile() {
+      show(
+        "<h1>" +
+          names[k] +
+          '</h1><div class="hero">' +
+          pic(photos[k], 2, 1.8) +
+          '</div><div class="person">' +
+          pic(t ? [157, 614, 84, 84] : [26, 614, 84, 84], 0) +
+          "<div><b>" +
+          esc(data[k].master) +
+          "</b><br><small>" +
+          (t ? "Тату-мастер" : "Мастер маникюра") +
+          "</small></div></div>" +
+          menu() +
+          '<button class="cta" onclick="book()">' +
+          (t ? "Выбрать эскиз или прислать свой" : "Выбрать услугу и время") +
+          "</button><h2>" +
+          "Работы" +
+          '</h2><div class="grid">' +
+          [109, 235].map((y) => pic([t ? 422 : 302, y, 102, 102], 0)).join("") +
+          "</div><h2>Отзыв</h2><blockquote>" +
+          (t
+            ? "«Мастер помогла подобрать размер веточки. На руке рисунок смотрится очень тонко»."
+            : "«Мастер сохранила длину и подобрала именно тот лиловый оттенок, который я хотела».") +
+          "</blockquote><h2>Частые вопросы</h2>" +
+          (t
+            ? [
+                [
+                  "Можно прийти со своим рисунком?",
+                  "Да, прикрепите его при записи на консультацию.",
+                ],
+                [
+                  "Когда будет известна цена?",
+                  "Мастер назовёт стоимость после обсуждения размера и деталей.",
+                ],
+              ]
+            : [
+                [
+                  "Как добавить снятие?",
+                  "Отметьте снятие при выборе услуги. Стоимость увеличится на " +
+                    data[1].fee +
+                    " ₽.",
+                ],
+                [
+                  "Какой размер предоплаты?",
+                  "" +
+                    data[1].deposit +
+                    " ₽. Остаток оплачивается после визита.",
+                ],
+              ]
+          )
+            .map(
+              ([a, b]) =>
+                "<details><summary>" +
+                a +
+                "</summary><p>" +
+                b +
+                "</p></details>",
+            )
+            .join("") +
+          '<button class="cta" onclick="book()">' +
+          (t ? "Записаться на консультацию" : "Выбрать время") +
+          "</button>",
+      );
+    }
+  </script>
+  <script src="studio.js"></script>
+</html>
