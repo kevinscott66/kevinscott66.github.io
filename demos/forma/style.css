@@ -411,6 +411,33 @@ label {
   flex: 1;
   min-width: 100px;
 }
+.admin .hours-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.admin .hours-range label {
+  min-width: 0;
+}
+.hours-range input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-inline-size: 0;
+  height: 54px;
+  padding: 14px 12px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.hours-range input::-webkit-date-and-time-value {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.hours-range input::-webkit-datetime-edit {
+  padding: 0;
+}
 .admin h2 {
   margin-top: 40px;
 }
