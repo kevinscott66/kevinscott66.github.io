@@ -57,6 +57,36 @@ export const mainProjects = [
 ];
 export const other = [
   {
+    id: "lila",
+    name: "Лила",
+    nameEn: "Lila",
+    image: "lila-demo.webp",
+    type: "own",
+    ru: "Демо студии тату и маникюра. Выберите услугу и время или откройте кабинет мастера, чтобы настроить цены и расписание.",
+    en: "Tattoo and nail studio demo. Choose a service and time, or set prices and availability in the artist dashboard.",
+    link: "/demos/lila/",
+  },
+  {
+    id: "forma",
+    name: "Форма",
+    nameEn: "Forma",
+    image: "forma-demo.webp",
+    type: "own",
+    ru: "Демо стоматологии. Сравните улыбку до и после лечения, запишитесь к врачу или составьте график приёма в кабинете персонала.",
+    en: "Dental clinic demo. Compare before and after images, book a visit or manage appointments in the staff dashboard.",
+    link: "/demos/forma/",
+  },
+  {
+    id: "dom",
+    name: "Дом под клёном",
+    nameEn: "Maple House",
+    image: "dom-demo.webp",
+    type: "own",
+    ru: "Демо сайта детского дома. Посмотрите, чем занимаются дети, выберите способ помощи и составьте сообщение координатору.",
+    en: "A two-page demo for a children’s home. Explore activities, choose how to help and preview a message to the coordinator.",
+    link: "/demos/dom/",
+  },
+  {
     id: "vahtahoz",
     name: "VahtaHoz",
     image: "vahtahoz-stock.jpg",
