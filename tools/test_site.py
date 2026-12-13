@@ -1,4 +1,7 @@
 """Regression checks for publication mistakes, using temporary copies only."""
+import base64
+import hashlib
+import re
 import shutil
 import tempfile
 import unittest
@@ -6,6 +9,30 @@ from pathlib import Path
 from check_site import check_site
 from site_common import ROOT, page_paths
 from sync_assets import sync
+
+
+class DemoScriptPolicies(unittest.TestCase):
+    def test_only_local_or_hash_approved_scripts(self):
+        for page in (ROOT / 'demos').glob('*/index.html'):
+            with self.subTest(page=page):
+                html = page.read_text()
+                policy = re.search(r'content="(default-src [^"]+)"', html)
+                self.assertIsNotNone(policy)
+                rules = [item.strip().split() for item in policy[1].split(';')]
+                scripts = next(rule[1:] for rule in rules if rule and rule[0] == 'script-src')
+                self.assertIn("'self'", scripts)
+                for source in scripts:
+                    self.assertRegex(source, r"^'(self|sha256-[a-zA-Z0-9+/]+=*)'$")
+                for code in re.findall(r'<script>(.*?)</script>', html, re.S):
+                    digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+                    self.assertIn(f"'sha256-{digest}'", scripts)
+
+    def test_booking_views_have_no_inline_handlers(self):
+        for folder in ('lila', 'forma'):
+            for path in (ROOT / 'demos' / folder).iterdir():
+                if path.suffix in ('.js', '.html'):
+                    with self.subTest(path=path):
+                        self.assertNotRegex(path.read_text(), r'(?i)\son[a-z]+\s*=\s*["\x27]')
 
 
 class PublicationChecks(unittest.TestCase):
