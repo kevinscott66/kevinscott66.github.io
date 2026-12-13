@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="robots" content="noindex" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self';script-src 'self';script-src-attr 'none';style-src 'self';connect-src 'none';object-src 'none';form-action 'none';base-uri 'none';frame-src 'none';worker-src 'none';require-trusted-types-for 'script';trusted-types 'none'"
+  /><title>Как помочь | Дом под клёном</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <div class="top">
+        <a href="index.html" class="brand"><i></i>Дом под <b>клёном</b></a
+        ><span>Демонстрационный сайт</span
+        ><a class="btn" href="help.html#ways">Как помочь</a>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a><a href="index.html#about">О доме</a
+        ><a href="index.html#life">Занятия</a
+        ><a href="index.html#photos">Галерея</a
+        ><a href="help.html#questions">Вопросы</a
+        ><a href="help.html#contact">Связаться</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Чем можно<br /><em>помочь дому?</em></h1>
+          <p>
+            Одни помогают материалами, другие приходят читать с детьми или учат
+            их новому. Выберите, что вам ближе.
+          </p>
+        </div>
+        <img src="2.webp" alt="Набор материалов для творчества" />
+      </section>
+      <section class="help" id="ways">
+        <div class="options">
+          <button>Передать вещи</button
+          ><button id="lesson">Провести занятие</button
+          ><button id="volunteer">Стать волонтёром</button>
+        </div>
+        <article aria-live="polite"></article>
+      </section>
+      <aside id="contact">
+        <div>
+          <strong>Остались вопросы?</strong>
+          <p>Обсудите детали с координатором дома.</p>
+        </div>
+        <button class="btn" id="ask">Задать вопрос</button>
+      </aside>
+      <section class="split" id="questions">
+        <div>
+          <h2>Перед встречей</h2>
+          <img src="pic3.webp" alt="Занятие в саду" />
+        </div>
+        <div>
+          <details open>
+            <summary>Можно приехать без записи?</summary>
+            <p>
+              Сначала договоритесь с координатором. Он подберёт время и
+              расскажет, где вас встретят.
+            </p>
+          </details>
+          <details>
+            <summary>Как узнать, что вещи получили?</summary>
+            <p>
+              После передачи попросите координатора подтвердить получение и
+              прислать список принятых вещей.
+            </p>
+          </details>
+          <details>
+            <summary>Можно фотографировать детей?</summary>
+            <p>
+              Мы просим гостей не фотографировать детей и не публиковать их
+              личные данные.
+            </p>
+          </details>
+        </div>
+      </section>
+      <dialog aria-labelledby="modalTitle">
+        <button class="close">Закрыть</button>
+        <h2 id="modalTitle">Связаться с координатором</h2>
+        <p id="topic"></p>
+        <label
+          >Ваше имя<input
+            maxlength="80"
+            placeholder="Например, Анна"
+            autocomplete="off" /></label
+        ><label
+          >Сообщение<textarea
+            maxlength="2000"
+            autocomplete="off"
+            rows="3"
+          ></textarea>
+        </label>
+        <p class="fine">
+          Это демо. Не указывайте личные данные. Сообщение никуда не отправится.
+        </p>
+        <button class="btn" id="preview">Посмотреть сообщение</button>
+        <p id="result" aria-live="polite"></p>
+      </dialog>
+    </main>
+    <footer>
+      <div>
+        <h2>Дом под клёном</h2>
+        <p>
+          <a href="index.html#about">О доме</a><a href="help.html">Как помочь</a
+          ><a href="help.html#contact">Связаться</a>
+        </p>
+      </div>
+    </footer>
+    <small class="notice"
+      >Макет для портфолио. Дом и его потребности вымышлены. Фотографии созданы
+      с помощью ИИ. Заявки не отправляются.</small
+    >
+    <script src="app.js"></script>
+  </body>
+</html>
