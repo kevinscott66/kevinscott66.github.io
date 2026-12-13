@@ -418,13 +418,20 @@ label {
 }
 .admin .hours-range label {
   min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .hours-range input[type="time"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   max-width: 100%;
-  min-inline-size: 0;
+  /* Keep the native time control inside its track even with iOS intrinsic sizing. */
+  inline-size: 0;
+  min-inline-size: 100%;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
   height: 54px;
   padding: 14px 12px;
   text-align: left;
