@@ -13,7 +13,7 @@ from sync_assets import sync
 
 class DemoScriptPolicies(unittest.TestCase):
     def test_only_local_or_hash_approved_scripts(self):
-        for page in (ROOT / 'demos').glob('*/index.html'):
+        for page in [*(ROOT / 'demos').glob('*/index.html'), ROOT / 'demos/dom/help.html']:
             with self.subTest(page=page):
                 html = page.read_text()
                 policy = re.search(r'content="(default-src [^"]+)"', html)
@@ -27,12 +27,22 @@ class DemoScriptPolicies(unittest.TestCase):
                     digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
                     self.assertIn(f"'sha256-{digest}'", scripts)
 
-    def test_booking_views_have_no_inline_handlers(self):
-        for folder in ('lila', 'forma'):
+    def test_demo_views_have_no_inline_handlers(self):
+        for folder in ('lila', 'forma', 'dom'):
             for path in (ROOT / 'demos' / folder).iterdir():
                 if path.suffix in ('.js', '.html'):
                     with self.subTest(path=path):
                         self.assertNotRegex(path.read_text(), r'(?i)\son[a-z]+\s*=\s*["\x27]')
+
+
+    def test_dom_preview_is_text_only(self):
+        folder = ROOT / 'demos/dom'
+        page = (folder / 'help.html').read_text()
+        for rule in ("connect-src 'none'", "form-action 'none'", "script-src-attr 'none'",
+                     "require-trusted-types-for 'script'", "trusted-types 'none'"):
+            self.assertIn(rule, page)
+        script = (folder / 'app.js').read_text()
+        self.assertNotRegex(script, r'innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(')
 
 
 class PublicationChecks(unittest.TestCase):
