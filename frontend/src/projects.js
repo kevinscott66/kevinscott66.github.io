@@ -57,6 +57,16 @@ export const mainProjects = [
 ];
 export const other = [
   {
+    id: "ritm",
+    name: "RITM FIT",
+    nameEn: "RITM FIT",
+    image: "ritm-demo.webp",
+    type: "own",
+    ru: "Демо сайта онлайн-тренировок. Выберите программу, посмотрите план недели и попробуйте записаться без отправки данных.",
+    en: "Online fitness demo in Russian. Compare training plans, explore a sample week and try the booking form without sending any data.",
+    link: "/demos/ritm/",
+  },
+  {
     id: "lila",
     name: "Лила",
     nameEn: "Lila",
