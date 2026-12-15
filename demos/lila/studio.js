@@ -208,7 +208,7 @@ function panel(message = "") {
     num = 'type="number" min="0" max="999999"';
   main.innerHTML =
     '<div class="admin"><header><strong>Лила</strong><button class="link" data-action="leave">На сайт ↗</button></header><h1>Кабинет мастера</h1><p>Демо. Настройки сохраняются только в этом браузере.</p><div class="tabs">' +
-    names
+    names.slice(0,1)
       .map(
         (n, i) =>
           '<button class="opt ' +
@@ -324,7 +324,22 @@ function resetDemo() {
 function route() {
   dirty = false;
   data = loadData();
+  const master = location.hash === "#master";
+  const live = master || location.hash === "#nails";
+  main.classList.toggle("live", live);
+  if (live) {
+    main.innerHTML = '<nav><a href="#home">К направлениям</a>' +
+      (master ? '<a href="#nails">Маникюр</a>' : '<a href="#master">Кабинет мастера</a>') +
+      '</nav>';
+    const frame = document.createElement('iframe');
+    frame.title = master ? "Кабинет мастера" : "Маникюр";
+    frame.src = "https://lila-68180109.dobropalm.workers.dev/" + (master ? "admin" : "");
+    main.append(frame);
+    scrollTo(0,0);
+    return;
+  }
   if (location.hash === "#admin") {
+    idx = 0;
     draft = structuredClone(data);
     panel();
     scrollTo(0, 0);

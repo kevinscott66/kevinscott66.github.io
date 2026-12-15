@@ -21,7 +21,7 @@ const main = document.querySelector("main"),
       );
     }
     const foot =
-      '<footer><span>Москва<br>ул. Лесная, 8</span><a href="https://yandex.ru/maps/?text=Москва%20Лесная%208" target="_blank" rel="noopener">На карте ↗</a></footer><p style="text-align:center"><a href="#admin">Демо для мастера</a></p>';
+      '<footer><span>Москва<br>ул. Лесная, 8</span><a href="https://yandex.ru/maps/?text=Москва%20Лесная%208" target="_blank" rel="noopener">На карте ↗</a></footer><p style="text-align:center"><a href="#master">Кабинет мастера маникюра</a></p><p style="text-align:center"><a href="#admin">Демо для тату-мастера</a></p>';
     let k, t, step, service, day, time, extra, idea;
     function show(body) {
       main.innerHTML =
@@ -55,6 +55,7 @@ const main = document.querySelector("main"),
       );
     }
     function openDir(i) {
+      if(i===1){ location.hash="nails"; return; }
       k = i;
       t = !i;
       day = time = -1;
