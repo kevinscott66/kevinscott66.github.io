@@ -208,7 +208,7 @@ function panel(message = "") {
     num = 'type="number" min="0" max="999999"';
   main.innerHTML =
     '<div class="admin"><header><strong>Лила</strong><button class="link" data-action="leave">На сайт ↗</button></header><h1>Кабинет мастера</h1><p>Демо. Настройки сохраняются только в этом браузере.</p><div class="tabs">' +
-    names.slice(0,1)
+    names
       .map(
         (n, i) =>
           '<button class="opt ' +
@@ -324,15 +324,9 @@ function resetDemo() {
 function route() {
   dirty = false;
   data = loadData();
-  // Keep the original manicure bookmarks working.
-  if (location.hash === "#nails" || location.hash === "#master") {
-    location.replace(location.hash === "#master"
-      ? "https://lila.dobropalm.tech/admin"
-      : "https://lila.dobropalm.tech/");
-    return;
-  }
-  if (location.hash === "#admin") {
-    idx = 0;
+  if (location.hash === "#nails") return openDir(1);
+  if (location.hash === "#admin" || location.hash === "#master") {
+    if (location.hash === "#master") idx = 1;
     draft = structuredClone(data);
     panel();
     scrollTo(0, 0);
