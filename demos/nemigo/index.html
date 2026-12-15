@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="referrer" content="no-referrer" /><link
+    rel="icon"
+    href="assets/n.svg"
+  /><title>Nemigo</title
+  ><meta name="robots" content="noindex,nofollow" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; script-src-attr 'none'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a href="#home"
+      ><img class="logo" src="assets/nemigo.svg" alt="Nemigo"
+    /></a>
+    <nav>
+      <a href="#items">Каталог</a><a href="#search=джинсы">Джинсы</a
+      ><a href="#store">Гараж 17</a>
+    </nav>
+    <form role="search">
+      <button aria-label="Найти">
+        <img src="assets/magnifying-glass.svg" /></button
+      ><input
+        id="query"
+        type="search"
+        aria-label="Поиск по Nemigo"
+        placeholder="Поиск по Nemigo"
+        maxlength="80"
+        autocomplete="off"
+      />
+    </form>
+    <div class="icons">
+      <a href="#saved" aria-label="Избранное"><img src="assets/heart.svg" /></a
+      ><a href="#bag" aria-label="Корзина"><img src="assets/bag.svg" /></a>
+    </div>
+  </header>
+  <div class="localnav">
+    <a href="#items">Каталог</a><a href="#search=джинсы">Джинсы</a
+    ><a href="#store">Гараж 17</a>
+  </div>
+  <aside id="notice" role="status" hidden></aside>
+  <main></main>
+  <dialog aria-label="Фото товара">
+    <img alt="Фото товара" /><button>Закрыть</button>
+  </dialog>
+  <footer>
+    <a href="#home"><img class="logo" src="assets/nemigo.svg" alt="Nemigo" /></a
+    ><a href="#items2">Джинсы и юбки</a><a href="#items">Все вещи</a
+    ><span>Демо без оплаты</span>
+  </footer>
+  <script src="app.js"></script>
+</html>
