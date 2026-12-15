@@ -1,79 +1,79 @@
 "use strict";
 (() => {
-  // Артикул, название, цена в демо и категория. Образы ссылаются на общие товары.
+  // Артикул, название и категория. Цены хранятся вместе со ссылками.
   const inventory = {
-    c40: ["Свободная чёрная зипка", 2690, 0],
-    c70: ["Футболка с принтом", 1790, 0],
-    d23: ["Чёрные бэгги с подворотами", 3990, 1],
-    17: ["Ремень с крупной пряжкой", 890, 3],
-    f73: ["Чёрные кеды на толстой подошве", 3490, 2],
-    3113: ["Полосатый свитер", 2790, 0],
-    3101: ["Чёрная мини-юбка", 1690, 1],
-    a73: ["Чёрные гетры", 790, 3],
-    c64: ["Белые кеды с тёмными деталями", 2690, 2],
-    f50: ["Сумка через плечо с мордочкой", 1190, 3],
-    a90: ["Чёрные банты", 390, 3],
-    a102: ["Белый лонгслив с крестами", 1990, 0],
-    3104: ["Чёрная мини-юбка в складку", 1690, 1],
-    3210: ["Полосатые гольфы", 590, 3],
-    3125: ["Белые пушистые гетры", 1490, 3],
-    2720: ["Чёрные туфли на платформе", 4290, 2],
-    b13: ["Кепка с декором", 990, 3],
-    b00: ["Чёрные митенки", 690, 3],
-    40: ["Ремень с заклёпками", 790, 3],
-    b24: ["Подвеска на шнурке", 590, 3],
-    b34: ["Чёрное худи с принтом", 3490, 0],
-    d22: ["Серые свободные джинсы", 3990, 1],
-    c102: ["Чёрные ботинки с металлическим носком", 5490, 2],
-    310: ["Чёрная футболка с принтом", 1690, 0],
-    b42: ["Белый лонгслив", 1290, 0],
-    b51: ["Синие бэгги с рисунком", 3290, 1],
-    b60: ["Чёрные кеды с белой шнуровкой", 3790, 2],
-    b70: ["Чёрная кепка", 990, 3],
-    501: ["Тёмные очки", 690, 3],
-    b80: ["Зипка с меховой отделкой", 3990, 0],
-    1546: ["Широкие чёрные брюки", 2390, 1],
-    f32: ["Чёрные скейт-кеды", 3490, 2],
-    b91: ["Чёрный кроп-топ со звездой", 1290, 0],
-    3130: ["Колготки с рисунком", 590, 3],
-    "61_5": ["Чёрные пушистые гетры", 1490, 3],
-    2540: ["Чёрная обувь на платформе", 3990, 2],
-    c43: ["Чёрная зипка", 2390, 0],
-    d83: ["Сумка-игрушка", 1290, 3],
-    e1926: ["Чёрный чокер", 490, 3],
-    f65: ["Серая зипка с вышивкой", 2790, 0],
-    394: ["Широкие голубые джинсы", 3590, 1],
-    1620: ["Светлые кеды", 3490, 2],
-    1284: ["Брелок на джинсы", 390, 3],
-    c54: ["Чёрная объёмная кофта", 2790, 0],
-    3106: ["Чёрная мини-юбка", 1690, 1],
-    2680: ["Чёрные ботинки на платформе", 4990, 2],
-    f02: ["Чёрные колготки", 590, 3],
-    252: ["Белая футболка оверсайз", 1990, 0],
-    r5: ["Чёрные ботинки на массивной подошве", 5990, 2],
-    3202: ["Чёрная зипка с белым принтом", 3290, 0],
-    f92: ["Колготки в сетку", 490, 3],
-    h3151: ["Белые ботинки на платформе", 5490, 2],
-    c15: ["Чёрный лонгслив с графикой", 2990, 0],
-    c00: ["Карго с контрастной строчкой", 3890, 1],
-    5: ["Светлые заколки", 290, 3],
-    c31: ["Чёрная сумка с белым рисунком", 1390, 3],
-    c80: ["Тёмный джемпер в полоску", 2490, 0],
-    f40: ["Чёрные полуботинки на платформе", 3290, 2],
-    g752: ["Чёрная объёмная куртка", 3690, 0],
-    d24: ["Широкие серые джинсы", 3590, 1],
-    a61: ["Тёмные полуботинки на высокой подошве", 4990, 2],
-    d02: ["Чёрно-серебристые наушники", 2490, 3],
-    a12: ["Тонкая цепочка", 690, 3],
-    a42: ["Чёрный ремень с пряжкой", 990, 3],
-    d30: ["Подвеска на джинсы", 490, 3],
-    850: ["Тёмная футболка с графикой", 1690, 0],
-    290: ["Чёрный лонгслив", 1390, 0],
-    395: ["Чёрные широкие джинсы", 3490, 1],
-    d64: ["Браслет с шипами", 790, 3],
-    f105: ["Рваные серые джинсы", 3190, 1],
-    114: ["Чёрная сумка через плечо", 1290, 3],
-    268: ["Чёрная футболка", 1290, 0],
+    c40: ["Свободная чёрная зипка", 0],
+    c70: ["Футболка с принтом", 0],
+    d23: ["Чёрные бэгги с подворотами", 1],
+    17: ["Ремень с крупной пряжкой", 3],
+    f73: ["Чёрные кеды на толстой подошве", 2],
+    3113: ["Полосатый свитер", 0],
+    3101: ["Чёрная мини-юбка", 1],
+    a73: ["Чёрные гетры", 3],
+    c64: ["Белые кеды с тёмными деталями", 2],
+    f50: ["Сумка через плечо с мордочкой", 3],
+    a90: ["Чёрные банты", 3],
+    a102: ["Белый лонгслив с крестами", 0],
+    3104: ["Чёрная мини-юбка в складку", 1],
+    3210: ["Полосатые гольфы", 3],
+    3125: ["Белые пушистые гетры", 3],
+    2720: ["Чёрные туфли на платформе", 2],
+    b13: ["Кепка с декором", 3],
+    b00: ["Чёрные митенки", 3],
+    40: ["Ремень с заклёпками", 3],
+    b24: ["Подвеска на шнурке", 3],
+    b34: ["Чёрное худи с принтом", 0],
+    d22: ["Серые свободные джинсы", 1],
+    c102: ["Чёрные ботинки с металлическим носком", 2],
+    310: ["Чёрная футболка с принтом", 0],
+    b42: ["Белый лонгслив", 0],
+    b51: ["Синие бэгги с рисунком", 1],
+    b60: ["Чёрные кеды с белой шнуровкой", 2],
+    b70: ["Чёрная кепка", 3],
+    501: ["Тёмные очки", 3],
+    b80: ["Зипка с меховой отделкой", 0],
+    1546: ["Широкие чёрные брюки", 1],
+    f32: ["Чёрные скейт-кеды", 2],
+    b91: ["Чёрный кроп-топ со звездой", 0],
+    3130: ["Колготки с рисунком", 3],
+    "61_5": ["Чёрные пушистые гетры", 3],
+    2540: ["Чёрная обувь на платформе", 2],
+    c43: ["Чёрная зипка", 0],
+    d83: ["Сумка-игрушка", 3],
+    e1926: ["Чёрный чокер", 3],
+    f65: ["Серая зипка с вышивкой", 0],
+    394: ["Широкие голубые джинсы", 1],
+    1620: ["Светлые кеды", 2],
+    1284: ["Брелок на джинсы", 3],
+    c54: ["Чёрная объёмная кофта", 0],
+    3106: ["Чёрная мини-юбка", 1],
+    2680: ["Чёрные ботинки на платформе", 2],
+    f02: ["Чёрные колготки", 3],
+    252: ["Белая футболка оверсайз", 0],
+    r5: ["Чёрные ботинки на массивной подошве", 2],
+    3202: ["Чёрная зипка с белым принтом", 0],
+    f92: ["Колготки в сетку", 3],
+    h3151: ["Белые ботинки на платформе", 2],
+    c15: ["Чёрный лонгслив с графикой", 0],
+    c00: ["Карго с контрастной строчкой", 1],
+    5: ["Светлые заколки", 3],
+    c31: ["Чёрная сумка с белым рисунком", 3],
+    c80: ["Тёмный джемпер в полоску", 0],
+    f40: ["Чёрные полуботинки на платформе", 2],
+    g752: ["Чёрная объёмная куртка", 0],
+    d24: ["Широкие серые джинсы", 1],
+    a61: ["Тёмные полуботинки на высокой подошве", 2],
+    d02: ["Чёрно-серебристые наушники", 3],
+    a12: ["Тонкая цепочка", 3],
+    a42: ["Чёрный ремень с пряжкой", 3],
+    d30: ["Подвеска на джинсы", 3],
+    850: ["Тёмная футболка с графикой", 0],
+    290: ["Чёрный лонгслив", 0],
+    395: ["Чёрные широкие джинсы", 1],
+    d64: ["Браслет с шипами", 3],
+    f105: ["Рваные серые джинсы", 1],
+    114: ["Чёрная сумка через плечо", 3],
+    268: ["Чёрная футболка", 0],
   };
   const legacyIds = {
     "0_0": "c40",
@@ -196,79 +196,496 @@
       "b24",
     ],
   ];
-  const sources = {
-    c40: "https://asyoucansee.com/products/zip-front-classic-hoodie",
-    c70: "https://www.grailed.com/listings/63311342-streetwear-x-vintage-vintage-beige-fullprint-figured-t-shirt-tee-skulls-print",
-    d23: "https://www.aksesuarix.com/u/85531/dark-alloy-wide-leg-super-baggy-siyah-erkek-jean-pantolon",
-    17: "https://mingalondon.com/products/flashback-plate-buckle-belt",
-    f73: "https://www.vans.com/en-us/p/shoes/knu-skool-5840/knu-skool-VN000EE6GDY",
-    3113: "https://www.musinsa.com/products/3477282",
-    3101: "https://totoday.vn/chan-vay-nu-totoday-01501-p37886527.html",
-    a73: "https://en.zalando.de/esprit-leg-warmers-black-es181f030-q12.html",
-    c64: "https://chicagocitysports.com/products/mens-adidas-originals-superstar-shoes-white-black-eg4958",
-    f50: "https://nagano-market.jp/products/4582662940109",
-    a90: "https://www.gosupps.com/aynkh-2-pcs-big-bow-hair-clips-with-long-silky-satin-solid-color-french-barrette-simple-hair-fastener-accessories-for-women-girls-2-black.html",
-    a102: "https://www.sinxter.com/products/triple-cross-1-30",
-    3104: "https://www.meshki.us/products/mura-pleated-mini-skirt-black",
-    3210: "https://soulofsocks.com/products/colone-black-with-white-lines",
-    3125: "https://yellowmellowclawz.com/products/faux-fur-leg-warmers",
-    2720: "https://demoniacult.com/products/camel-17bvl",
-    b13: "https://univers-skull.com/products/casquette-militaire-tete-de-mort",
-    b00: "https://www.gap-france.fr/gants-cashsoft-4",
-    40: "https://mingalondon.com/products/zinnia-studded-belt",
-    b24: "https://www.trendhim.com/gravel-silver-tone-stainless-steel-cross-black-cord-necklace-p.html",
-    b34: "https://vulgarus.pl/pl/p/BRAINDEADFAMILIA-DEADMEN-SKULL-BLUZA-KAPTUR-CZARNA-/5896",
-    d22: "https://dnastore.co.mz/products/bershka-calcas-jeans-super-baggy-cinza-escuro",
-    c102: "https://www.fashionphile.com/products/balenciaga-calfskin-womens-bulldozer-metal-toe-lace-up-boots-37-black-1783987",
-    310: "https://urbanindustry.co.uk/products/carhartt-wip-frontier-t-shirt-black",
-    b42: "https://www.decathlon.co.uk/p/mp/fruit-of-the-loom/mens-valueweight-crew-neck-long-sleeve-tshirt-white/_/R-p-c50fb1ab-a50e-406f-ae21-0c33f5a49fef?c=white",
-    b51: "https://produto.mercadolivre.com.br/MLB-3935050063-jeans-baggy-y2k-de-alta-streetwear-feminino-hip-hop-caveira-_JM",
-    b60: "https://bluetilelounge.com/products/vans-old-skool-black-white",
-    b70: "https://www.urbanmonkey.com/products/no-logo",
-    501: "https://killstar.com/products/mia-sunglasses",
-    b80: "https://brokenpromisesco.com/products/unruly-fur-trim-washed-hoodie",
-    1546: "https://www.urbanindustry.co.uk/products/stan-ray-wide-5-pant-washed-black-2261069",
-    f32: "https://www.hamiltonplace.com/products/product/dc-court-graffik-all-black-skate-shoes-zumiez-259fc1",
-    b91: "https://meninaemoca.com.br/produtos/blusa-cropped-estrela-y2k-preta-koxud/",
-    3130: "https://www.endource.com/product/mango-mesh-fishnet-tights/ZTlmc0m6IQABIGGE",
-    "61_5": "https://mingalondon.com/products/astra-black-furry-leg-warmers",
-    2540: "https://demoniacult.com/products/v-creeper-518bvl",
-    c43: "https://wholesale.everybody.world/products/trash-zip-up-hoodie-blanks",
-    d83: "https://www.theplace.shop/p/100010461S_S_4550624247672",
-    e1926: "https://www.killstar.com/products/susper-choker",
-    f65: "https://www.flatspot.com/products/dime-cursive-zip-hoodie-heather-grey",
-    394: "https://urbanindustry.co.uk/products/nudie-jeans-rad-rufus-jeans-raw-tracks",
-    1620: "https://www.urbanindustry.co.uk/products/adidas-originals-handball-spezial-black-bronzeblack-bronzegum-2260894",
-    1284: "https://lazyoaf.com/products/happy-sad-tiny-clothes-keyring",
-    c54: "https://pureorthodoxy.de/en/products/oversized-hoodie",
-    3106: "https://moussy-global.com/products/010haa31-8481",
-    2680: "https://demoniacult.com/products/assault-72bvl",
-    f02: "https://www.tesco.com/shop/en-GB/products/323204444",
-    252: "https://urbanindustry.co.uk/products/acid-running-acid-castle-t-shirt-bone-ar-0001h-bw",
-    r5: "https://www.bol.com/nl/nl/p/new-rock-lage-schoenen-42-shoes-m-106-s1-zwart-zilverkleurig/9200000133188691/",
-    3202: "https://us.mingalondon.com/products/go-to-hell-zip-up-hoodie",
-    f92: "https://www2.hm.com/en_asia1/productpage.0824432001.html",
-    h3151: "https://demoniacult.com/products/ashes-55wvl",
-    c15: "https://m.romwe.com/Goth-Spring-Casual-Graphic-Men-Cross-Letter-Graphic-Tee-For-Halloween-School-For-Fall-Long-Sleeve-Top-p-2930091.html",
-    c00: "https://www.grailed.com/listings/74639189-avant-garde-x-japanese-brand-x-vintage-vintage-wide-baggy-cargo-pants",
-    5: "https://mingalondon.com/products/pierce-it-studs-hair-clips",
-    c31: "https://wear.jp/item/65801206/",
-    c80: "https://zozo.jp/shop/zozoused/goods-sale/81844576/",
-    f40: "https://www.zappos.com/p/unisex-dr-martens-v-1461-quad-mono/product/9821778",
-    g752: "https://www.urbanindustry.co.uk/products/columbia-inner-limits-iii-jacket-black",
-    d24: "https://www.aksesuarix.com/u/85525/saint-age-wide-leg-super-baggy-antrasit-erkek-jean-pantolon",
-    a61: "https://newrock.net.au/products/m-106n-s16",
-    d02: "https://www.planetdj.com/sony-mdrxb700",
-    a12: "https://www.viragelondon.com/products/curb-chain-silver-2mm",
-    a42: "https://milorde.com/products/dress-leather-belts",
-    d30: "https://shopee.com.br/Chaveiro-Mosquet%C3%A3o-Cruz-Y2K-Red-i.351626763.19399559623",
-    850: "https://brokenpromisesco.com/products/bp-x-hemper-menage-a-trois-tee",
-    290: "https://urbanindustry.co.uk/products/arcteryx-kragg-long-sleeve-t-shirt-24k-black-2260449",
-    395: "https://urbanindustry.co.uk/products/nudie-jeans-rad-rufus-jeans-black-vintage",
-    d64: "https://www.rivithead.com/wristbands/leather/3-row-spike-wristband.html",
-    f105: "https://www.grailed.com/listings/48663933-balenciaga-balenciaga-large-baggy-skater-jeans",
-    114: "https://mingalondon.com/products/last-call-faux-leather-chain-shoulder-bag",
-    268: "https://urbanindustry.co.uk/products/carhartt-wip-chase-t-shirt-carbongold",
+  // Карточки из поиска. Стоимость и остатки площадок не импортируются.
+  const shopping = {
+    5: {
+      query: "заколки с цепочками серебристые y2k",
+      url: "https://www.wildberries.ru/catalog/1469728759/detail.aspx",
+      price: 160,
+      via: "Поиск",
+    },
+    17: {
+      query: "ремень черный овальная пряжка стразы",
+      url: "https://www.wildberries.ru/catalog/797171520/detail.aspx",
+      price: 1494,
+      via: "Яндекс Товары",
+    },
+    40: {
+      query: "ремень черный металлические заклепки",
+      url: "https://www.wildberries.ru/catalog/2353872470/detail.aspx",
+      price: 275,
+      via: "Поиск",
+    },
+    114: {
+      query: "сумка багет черная цепи люверсы",
+      url: "https://market.yandex.ru/card/sumka-tout/5883753462",
+      price: 4389,
+      via: "Яндекс Товары",
+    },
+    252: {
+      query: "Acid Running Белая футболка оверсайз",
+      url: "https://www.lamoda.ru/p/mp002xb08hts/clothes-ostin-futbolka/",
+      price: 828,
+      via: "Яндекс Товары",
+    },
+    268: {
+      query: "Carhartt WIP Chase Чёрная футболка",
+      url: "https://market.yandex.ru/card/carhartt-wip-ss-chase-t-shirt-48-50/5102887739",
+      model: true,
+      price: 8041,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    290: {
+      query: "Arc’teryx Kragg Чёрный лонгслив",
+      url: "https://www.wildberries.ru/catalog/815183641/detail.aspx",
+      price: 795,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    310: {
+      query: "Carhartt WIP Frontier Чёрная футболка с принтом",
+      url: "https://www.wildberries.ru/catalog/1618851086/detail.aspx",
+      price: 991,
+      via: "Яндекс Товары",
+    },
+    394: {
+      query: "Nudie Jeans Rad Rufus Широкие голубые джинсы",
+      url: "https://brandshop.ru/goods/511759/114539-indigo-blues/",
+      model: true,
+      price: 18690,
+      via: "Магазин",
+    },
+    395: {
+      query: "Nudie Jeans Rad Rufus Чёрные широкие джинсы",
+      url: "https://www.ozon.ru/product/dzhinsy-levi-s-501-original-fit-5356344591/",
+      price: 12742,
+      via: "Яндекс Товары",
+    },
+    501: {
+      query: "Killstar Mia Тёмные очки",
+      url: "https://www.wildberries.ru/catalog/936484228/detail.aspx",
+      price: 3140,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    850: {
+      query: "Broken Promises Тёмная футболка с графикой",
+      url: "https://www.wildberries.ru/catalog/221621601/detail.aspx",
+      price: 1028,
+      via: "Яндекс Товары",
+    },
+    1284: {
+      query: "брелок на джинсы с подвесками",
+      url: "https://www.wildberries.ru/catalog/1659211351/detail.aspx",
+      price: 414,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    1546: {
+      query: "Stan Ray Wide 5 Широкие чёрные брюки",
+      url: "https://spb.yapokupayu.ru/products/variations/481601-152872669",
+      model: true,
+      price: 10990,
+      via: "Поиск",
+    },
+    1620: {
+      query: "adidas handball spezial бежевые замша",
+      url: "https://market.yandex.ru/card/adidas-originals-handball-spezial-skateboard-shoes-mens-ecru-415/5104139854",
+      model: true,
+      price: 11582,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    2540: {
+      query: "Demonia V-Creeper-518 Чёрная обувь на платформе",
+      url: "https://www.wildberries.ru/catalog/459880351/detail.aspx",
+      price: 3737,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    2680: {
+      query: "Demonia Assault-72 Чёрные ботинки на платформе",
+      url: "https://www.wildberries.ru/catalog/1582320719/detail.aspx",
+      price: 7330,
+      via: "Яндекс Товары",
+    },
+    2720: {
+      query: "Demonia Camel-17 Чёрные туфли на платформе",
+      url: "https://urbanator.ru/products/bosonozhki-demonia-camel-17-1875",
+      model: true,
+      price: 13120,
+      via: "Магазин",
+    },
+    3101: {
+      query: "мини юбка черная totoday",
+      url: "https://www.wildberries.ru/catalog/322399049/detail.aspx",
+      price: 806,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    3104: {
+      query: "черная мини юбка в складку",
+      url: "https://www.ozon.ru/product/yubka-gloria-jeans-shkola-2099873758/",
+      price: 721,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    3106: {
+      query: "мини юбка черная плиссированная",
+      url: "https://www.wildberries.ru/catalog/1272048838/detail.aspx",
+      price: 1421,
+      via: "Яндекс Товары",
+    },
+    3113: {
+      query: "свитер оверсайз черно серый полоска",
+      url: "https://www.wildberries.ru/catalog/1677361070/detail.aspx",
+      price: 1734,
+      via: "Яндекс Товары",
+    },
+    3125: {
+      query: "Белые пушистые гетры",
+      url: "https://www.wildberries.ru/catalog/1597594115/detail.aspx",
+      price: 720,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    3130: {
+      query: "колготки черные рисунок сетка",
+      url: "https://www.wildberries.ru/catalog/2477896426/detail.aspx",
+      price: 206,
+      via: "Поиск",
+    },
+    3202: {
+      query: "зипка черная белый принт на спине",
+      url: "https://www.wildberries.ru/catalog/1589214148/detail.aspx",
+      price: 1962,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    3210: {
+      query: "черные гольфы две белые полоски",
+      url: "https://www.wildberries.ru/catalog/1253469439/detail.aspx",
+      price: 370,
+      via: "Яндекс Товары",
+    },
+    c40: {
+      query: "свободная черная зипка",
+      url: "https://www.wildberries.ru/catalog/885009520/detail.aspx",
+      price: 2263,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    d23: {
+      query: "Dark Alloy Super Baggy Чёрные бэгги с подворотами",
+      url: "https://www.wildberries.ru/catalog/1186526012/detail.aspx",
+      price: 2268,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    f73: {
+      query: "Vans Knu Skool Triple Black",
+      url: "https://www.ozon.ru/product/kedy-vans-knu-skool-4528427803/",
+      model: true,
+      price: 3359,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    a73: {
+      query: "черные вязаные гетры",
+      url: "https://www.wildberries.ru/catalog/791720236/detail.aspx",
+      price: 548,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    c64: {
+      query: "adidas Superstar EG4958",
+      url: "https://www.wildberries.ru/catalog/1023982099/detail.aspx",
+      price: 2169,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    f50: {
+      query: "плюшевая сумка черный медведь через плечо",
+      url: "https://www.wildberries.ru/catalog/1024147931/detail.aspx",
+      price: 905,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    a90: {
+      query: "заколки черные банты парные",
+      url: "https://www.wildberries.ru/catalog/361691280/detail.aspx",
+      price: 804,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    a102: {
+      query: "Белый лонгслив с крестами",
+      url: "https://www.wildberries.ru/catalog/533178343/detail.aspx",
+      price: 1282,
+      via: "Яндекс Товары",
+    },
+    b13: {
+      query: "черная кепка с люверсами",
+      url: "https://www.wildberries.ru/catalog/1339077799/detail.aspx",
+      price: 1220,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    b00: {
+      query: "черные митенки в рубчик",
+      url: "https://www.lamoda.ru/p/mp002xw1nan5/accs-befree-mitenki/",
+      price: 949,
+      via: "Яндекс Товары",
+    },
+    b24: {
+      query: "кулон крест черный шнурок",
+      url: "https://www.wildberries.ru/catalog/577492279/detail.aspx",
+      price: 637,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    b34: {
+      query: "Deadmen Skull Чёрное худи с принтом",
+      url: "https://www.wildberries.ru/catalog/1460409212/detail.aspx",
+      price: 1664,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    d22: {
+      query: "Bershka Super Baggy Серые свободные джинсы",
+      url: "https://www.wildberries.ru/catalog/1400853714/detail.aspx",
+      price: 3247,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    c102: {
+      query: "Balenciaga Bulldozer Чёрные ботинки с металлическим носком",
+      url: "https://www.ozon.ru/product/botinki-new-rock-new-rock-4462914138/",
+      price: 2890,
+      via: "Яндекс Товары",
+    },
+    b42: {
+      query: "Fruit of the Loom Белый лонгслив",
+      url: "https://www.ozon.ru/product/longsliv-1381524661/",
+      price: 1878,
+      via: "Поиск",
+    },
+    b51: {
+      query: "джинсы синие baggy принт граффити",
+      url: "https://www.wildberries.ru/catalog/1341883840/detail.aspx",
+      price: 2318,
+      via: "Яндекс Товары",
+    },
+    b60: {
+      query: "Vans Old Skool черный белый классика",
+      url: "https://www.ozon.ru/product/kedy-vans-old-skool-vd3hy28-chernye-544011673/",
+      model: true,
+      price: 7377,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    b70: {
+      query: "черная бейсболка без надписей",
+      url: "https://www.ozon.ru/product/beysbolka-2061355958/",
+      price: 159,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    b80: {
+      query: "черная зипка с меховым капюшоном",
+      url: "https://www.wildberries.ru/catalog/1796416912/detail.aspx",
+      price: 5097,
+      via: "Яндекс Товары",
+    },
+    f32: {
+      query: "DC Court Graffik black black",
+      url: "https://gosneakers.ru/ds-court-graffik-black/",
+      model: true,
+      price: 9990,
+      via: "Магазин",
+    },
+    b91: {
+      query: "черный кроп топ белая звезда",
+      url: "https://www.ozon.ru/product/top-photosensitivity-topiki-1-sht-1832988658/",
+      price: 1108,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    "61_5": {
+      query: "черные пушистые гетры",
+      url: "https://www.wildberries.ru/catalog/231298201/detail.aspx",
+      price: 1500,
+      via: "Поиск",
+    },
+    c43: {
+      query: "черная зипка худи",
+      url: "https://www.wildberries.ru/catalog/908014628/detail.aspx",
+      price: 1535,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    d83: {
+      query: "Kuromi плюшевая сумка через плечо фиолетовая",
+      url: "https://www.wildberries.ru/catalog/363198287/detail.aspx",
+      price: 715,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    e1926: {
+      query: "черный чокер кольцо металл",
+      url: "https://www.wildberries.ru/catalog/1153441234/detail.aspx",
+      price: 553,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    f65: {
+      query: "Dime Cursive Серая зипка с вышивкой",
+      url: "https://www.wildberries.ru/catalog/266415515/detail.aspx",
+      price: 4268,
+      via: "Яндекс Товары",
+    },
+    c54: {
+      query: "черное худи оверсайз",
+      url: "https://www.wildberries.ru/catalog/117672282/detail.aspx",
+      price: 1578,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    f02: {
+      query: "черные колготки плотные",
+      url: "https://www.wildberries.ru/catalog/259123748/detail.aspx",
+      price: 752,
+      via: "Поиск",
+    },
+    r5: {
+      query: "New Rock M-106-S1 Чёрные ботинки на массивной подошве",
+      url: "https://urbanator.ru/products/botinki-new-rock-m-106-s120-1333",
+      price: 39900,
+      via: "Магазин",
+    },
+    f92: {
+      query: "H&M Колготки в сетку",
+      url: "https://www.wildberries.ru/catalog/29511645/detail.aspx",
+      price: 427,
+      via: "Поиск",
+    },
+    h3151: {
+      query: "Demonia Ashes-55 Белые ботинки на платформе",
+      url: "https://www.wildberries.ru/catalog/1629068484/detail.aspx",
+      price: 3648,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    c15: {
+      query: "Чёрный лонгслив с графикой",
+      url: "https://www.ozon.ru/product/longsliv-syjwy-futbolka-s-dlinnymi-rukavami-1766769934/",
+      price: 555,
+      via: "Яндекс Товары",
+    },
+    c00: {
+      query: "черные карго белая строчка широкие",
+      url: "https://market.yandex.ru/card/dzhinsy-kargo-pockets-sorry-im-not-zhenskiye-tsvet-chernyy-razmer-m/101900688165",
+      price: 7194,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    c31: {
+      query: "черная сумка через плечо скелет кисть",
+      url: "https://www.wildberries.ru/catalog/1517274566/detail.aspx",
+      price: 2705,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    c80: {
+      query: "Тёмный джемпер в полоску",
+      url: "https://www.wildberries.ru/catalog/158416880/detail.aspx",
+      price: 2047,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    f40: {
+      query: "Dr. Martens 1461 Quad Mono Чёрные полуботинки на платформе",
+      url: "https://www.wildberries.ru/catalog/1698767330/detail.aspx",
+      price: 10472,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    g752: {
+      query: "Columbia Inner Limits III черная",
+      url: "https://www.sportmaster.ru/product/36238280299/",
+      price: 6999,
+      via: "Яндекс Товары",
+    },
+    d24: {
+      query: "широкие серые джинсы багги",
+      url: "https://www.ozon.ru/product/dzhinsy-befree-baggi-so-sredney-posadkoy-4775306803/",
+      price: 2125,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    a61: {
+      query: "New Rock M-106N-S16",
+      url: "https://urbanator.ru/products/botinki-new-rock-m-106n-c98-1381",
+      price: 53900,
+      via: "Магазин",
+    },
+    d02: {
+      query: "Sony MDR-XB700 наушники",
+      url: "https://www.ozon.ru/product/naushniki-sony-mdr-zx110ap-nakladnye-3-5-mm-chernyy-mdr-zx110ap-b-2538213765/",
+      price: 2700,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    a12: {
+      query: "тонкая цепь панцирная 2 мм серебристая",
+      url: "https://www.wildberries.ru/catalog/237968736/detail.aspx",
+      price: 1812,
+      via: "Яндекс Товары",
+      promo: true,
+    },
+    a42: {
+      query: "кожаный ремень черный серебристая пряжка",
+      url: "https://market.yandex.ru/card/remen-dlya-muzhchin/6099263870",
+      price: 1127,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    d30: {
+      query: "цепочка на джинсы подвески кубики",
+      url: "https://www.wildberries.ru/catalog/1409797510/detail.aspx",
+      price: 279,
+      via: "Яндекс Товары",
+      imported: true,
+      promo: true,
+    },
+    d64: {
+      query: "кожаный браслет черный три ряда шипы",
+      url: "https://www.wildberries.ru/catalog/1384743740/detail.aspx",
+      price: 595,
+      via: "Яндекс Товары",
+    },
+    f105: {
+      query: "Balenciaga Large Baggy Skater Рваные серые джинсы",
+      url: "https://market.yandex.ru/card/wulend-pryamyye-potertyye-dzhinsy-xl-seryy-muzhskoy/4581003038",
+      price: 3672,
+      via: "Яндекс Товары",
+      imported: true,
+    },
   };
   const models = {
     r5: "New Rock M-106-S1",
@@ -329,15 +746,13 @@
   };
   const groups = ["Верх", "Брюки и юбки", "Обувь", "Аксессуары"];
   const rub = (x) => x.toLocaleString("ru-RU") + " ₽";
-  const all = Object.entries(inventory).map(
-    ([code, [title, price, group]]) => ({
-      id: code,
-      code,
-      title,
-      price,
-      group,
-    }),
-  );
+  const all = Object.entries(inventory).map(([code, [title, group]]) => ({
+    id: code,
+    code,
+    title,
+    price: code === "c70" ? 1790 : shopping[code].price,
+    group,
+  }));
   const find = (id) =>
     typeof id === "string" &&
     all.find(
@@ -467,7 +882,9 @@
           still(p) +
           "<strong>" +
           rub(p.price) +
-          "</strong><b>" +
+          '</strong><small class="priceKind">' +
+          (shopping[p.code]?.model ? "Та же серия" : "Цена аналога") +
+          "</small><b>" +
           p.title +
           "</b><p>" +
           (models[p.code] || groups[p.group]) +
@@ -499,8 +916,15 @@
     '"><b>' +
     b +
     "</b></a></div>";
+  function minPrice(predicate) {
+    return rub(Math.min(...available.filter(predicate).map((p) => p.price)));
+  }
   const hero =
-    '<div class="hero"><div class="pic left"></div><div class="pic middle"></div><div class="pic right"></div><div class="sticker">ДРОП № 01</div><h1>На районе</h1><p>Уличная одежда локальных магазинов</p><a class="btn" href="#drop">Смотреть дроп</a><small>Футболки от 1 290 ₽</small><small>Аксессуары от 290 ₽</small></div>';
+    '<div class="hero"><div class="pic left"></div><div class="pic middle"></div><div class="pic right"></div><div class="sticker">ДРОП № 01</div><h1>На районе</h1><p>Уличная одежда и аксессуары</p><a class="btn" href="#drop">Смотреть дроп</a><small>Футболки от ' +
+    minPrice((p) => /футболка/i.test(p.title)) +
+    "</small><small>Аксессуары от " +
+    minPrice((p) => p.group === 3) +
+    "</small></div>";
   const query = document.querySelector("#query");
   const decode = (h) =>
     (new URLSearchParams(h).get("search") || "").slice(0, 80).toWellFormed();
@@ -581,18 +1005,20 @@
       )
       .join("") +
     "</div>" +
-    '<p class="caption">Цена за одну вещь. Фото передают стиль категории.</p><div class="portraits">' +
+    '<p class="caption">Цены за вещь по предложениям магазинов. Фото передают стиль категории.</p><div class="portraits">' +
     portraits[n]
       .map(
         (photo, i) =>
           '<a href="#budget' +
-          (n === 2000 && i === 2 ? 0 : i + 1) +
+          (!available.some((p) => p.group === i && p.price <= n) ? 0 : i + 1) +
           '">' +
           '<img src="photos/look-' +
           photo +
           '-s.webp" alt="">' +
           "<b>" +
-          (n === 2000 && i === 2 ? "Все вещи" : groups[i]) +
+          (!available.some((p) => p.group === i && p.price <= n)
+            ? "Все вещи"
+            : groups[i]) +
           "</b></a>",
       )
       .join("") +
@@ -991,20 +1417,105 @@
       "</select></div>"
     );
   }
-  function seller(code) {
-    try {
-      const url = new URL(sources[code]);
-      if (url.protocol !== "https:" || url.username || url.password) return "";
-      const link = document.createElement("a");
-      link.href = url.href;
-      link.className = "source";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Посмотреть у продавца";
-      return link.outerHTML;
-    } catch {
-      return "";
+  const markets = {
+    "www.wildberries.ru": ["Wildberries", "/catalog/0/search.aspx", "search"],
+    "www.ozon.ru": ["Ozon", "/search/", "text"],
+    "market.yandex.ru": ["Яндекс Маркет", "/search", "text"],
+    "www.lamoda.ru": ["Lamoda"],
+    "brandshop.ru": ["Brandshop"],
+    "spb.yapokupayu.ru": ["Я Покупаю"],
+    "gosneakers.ru": ["GoSneakers"],
+    "www.sportmaster.ru": ["Спортмастер"],
+    "urbanator.ru": ["Urbanator"],
+  };
+  function externalLink(url, label) {
+    const link = document.createElement("a");
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.referrerPolicy = "no-referrer";
+    link.textContent = label;
+    return link.outerHTML;
+  }
+  function shoppingLinks(code) {
+    const item = shopping[code];
+    if (!item) return "";
+    let listing = "";
+    if (item.url) {
+      let url;
+      try {
+        url = new URL(item.url);
+      } catch {
+        url = null;
+      }
+      const market =
+        url && Object.hasOwn(markets, url.hostname) && markets[url.hostname];
+      if (
+        market &&
+        url.protocol === "https:" &&
+        !url.username &&
+        !url.password &&
+        !url.port
+      ) {
+        listing = externalLink(
+          url,
+          (item.model ? "Та же серия" : "Похожий товар") + " · " + market[0],
+        );
+      }
     }
+    const links = Object.entries(markets)
+      .filter(([, m]) => m[1])
+      .map(([host, [name, path, key]]) => {
+        const url = new URL(path, "https://" + host);
+        url.searchParams.set(key, item.query);
+        return externalLink(url, name);
+      })
+      .join("");
+    const hint =
+      code === "g752"
+        ? "Аналог — Columbia Discovery Loop. "
+        : code === "f40"
+          ? "Вариант 1461 Vegan Mono Felix. "
+          : code === "d02"
+            ? "Аналог — Sony MDR-ZX110AP. "
+            : code === "394"
+              ? "Вариант Indigo Blues. "
+              : code === "a61"
+                ? "Вариант M-106N-C98. "
+                : code === "r5"
+                  ? "Вариант M-106-S120. "
+                  : "";
+    return (
+      '<div class="shopping">' +
+      listing +
+      "<details" +
+      (listing ? "" : " open") +
+      "><summary>Поиск на маркетплейсах</summary><div>" +
+      links +
+      "</div></details><p>" +
+      hint +
+      "Фото и размеры могут отличаться. Итоговая цена зависит от региона, скидок и способа оплаты. Проверь наличие и доставку у продавца.</p></div>"
+    );
+  }
+  function priceNote(code) {
+    const offer = shopping[code];
+    if (!offer) return "Цена в демо";
+    const source = markets[new URL(offer.url).hostname][0];
+    const label = offer.model ? "Цена той же серии" : "Цена аналога";
+    return [
+      label,
+      source,
+      offer.via === "Магазин"
+        ? "страница магазина"
+        : offer.via === "Поиск"
+          ? "из поисковой выдачи, цена могла измениться"
+          : "Яндекс Товары",
+      "сбор цен 15.12.2026",
+      offer.promo ? "со скидкой" : "",
+      offer.imported ? "из-за границы" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
   }
   function product(p) {
     const size = sizes[p.group],
@@ -1026,7 +1537,9 @@
       '<div class="price">' +
       rub(p.price) +
       "</div>" +
-      seller(p.code) +
+      '<small class="demoPrice">' +
+      priceNote(p.code) +
+      "</small>" +
       "<fieldset><legend>Размер</legend>" +
       size
         .map(
@@ -1050,7 +1563,9 @@
       fav.has(p.id) +
       '">' +
       (fav.has(p.id) ? "Убрать из избранного" : "В избранное") +
-      '</button><p class="note">Демо. Цена и размеры условные. Замеры и состав уточняй у продавца.</p><details><summary>Получение и примерка</summary><p>В демо можно выбрать самовывоз с примеркой или курьера. Реальные заказы не создаются.</p></details></article></section><section class="night">' +
+      "</button>" +
+      shoppingLinks(p.code) +
+      '<p class="note">Размеры и доставка в демо условные.</p><details><summary>Получение и примерка</summary><p>В демо можно выбрать самовывоз с примеркой или курьера. Реальные заказы не создаются.</p></details></article></section><section class="night">' +
       row("Дополнить образ", "В каталог", "items") +
       products(
         [1, 0, 2, 3]
@@ -1137,7 +1652,7 @@
         check ? "В корзину" : "За покупками",
         check ? "bag" : "items",
       ) +
-      '<p class="caption">Демо без оплаты и отправки данных · Итого ' +
+      '<p class="caption">Демозаказ по ценам моделей и аналогов. Доставка условная · Итого ' +
       rub(due) +
       '</p><div class="basket"><div>' +
       list +
@@ -1145,7 +1660,7 @@
       rub(total) +
       "</strong></div>" +
       (check
-        ? '<fieldset class="delivery"><legend>Доставка по Москве</legend>' +
+        ? '<fieldset class="delivery"><legend>Доставка по Москве · демо</legend>' +
           [
             ["pickup", "Самовывоз с примеркой, бесплатно"],
             ["courier", "Курьер, " + rub(courierFee)],
