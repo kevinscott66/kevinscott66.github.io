@@ -2217,3 +2217,79 @@ nav.categories {
   min-height: 44px;
   font-size: 14px;
 }
+.portraits .focus {
+  display: block;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.portraits .focus img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--anchor, center);
+}
+.shot-1-pin2 {
+  --zoom: 1.55;
+  --anchor: 50% 12%;
+}
+.shot-1-noise {
+  --zoom: 1.9;
+  --anchor: 50% 32%;
+}
+.shot-1-look1 {
+  --zoom: 1.48;
+  --anchor: 50% 5%;
+}
+.shot-2-pin8 {
+  --zoom: 1.45;
+  --anchor: 50% 90%;
+}
+.shot-2-look4 {
+  --zoom: 1.45;
+  --anchor: 50% 95%;
+}
+.shot-4-r37 {
+  --zoom: 1.27;
+  --anchor: 35% 38%;
+}
+.shot-4-look7 {
+  --zoom: 1.9;
+  --anchor: 50% 4%;
+}
+.shot-4-look4 {
+  --zoom: 2.55;
+  --anchor: 43% 23%;
+}
+.shot-5-look0 {
+  --zoom: 1.65;
+  --anchor: 50% 8%;
+}
+.shot-5-pin8 {
+  --zoom: 1.8;
+  --anchor: 50% 10%;
+}
+.shot-6-r36 {
+  --zoom: 1.52;
+  --anchor: 50% 95%;
+}
+.shot-3-u5 {
+  --zoom: 1.55;
+  --anchor: 0% 85%;
+}
+.shot-3-u5 img {
+  object-position: center 55%;
+}
+.shot-6-r36 img {
+  object-position: center bottom;
+}
+.shot-5-look0 img {
+  object-position: left top;
+}
+.shot-1-look1 img,
+.shot-5-pin8 img {
+  object-position: center top;
+}

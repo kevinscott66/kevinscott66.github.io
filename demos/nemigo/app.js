@@ -1061,11 +1061,19 @@
       )
       .join("") +
     "</div>";
+  // Кадры привязаны к разделу, даже если его позиция меняется из-за цен.
   const portraits = {
-    5000: ["r37", "pin8", "look4", "pin6"],
-    3000: ["pin2", "noise", "pin7", "look4"],
-    2000: ["look1", "r37", "r36", "pin2"],
+    1: { 5000: "pin2", 3000: "noise", 2000: "look1" },
+    2: { 5000: "pin8", 3000: "look4" },
+    3: { 5000: "u5" },
+    4: { 5000: "r37", 3000: "look7", 2000: "look4" },
+    5: { 3000: "look0", 2000: "pin8" },
+    6: { 2000: "r36" },
   };
+  function portrait(id, limit) {
+    const choices = portraits[id];
+    return choices?.[limit] || Object.values(choices || {})[0] || "pin2";
+  }
   const budget = (n) =>
     '<div class="filters">' +
     [5000, 3000, 2000]
@@ -1084,12 +1092,16 @@
     '<p class="caption">Цены за вещь по предложениям магазинов. Фото передают стиль категории.</p><div class="portraits">' +
     budgetSections(n)
       .map(
-        ({ id, name }, i) =>
+        ({ id, name }) =>
           '<a href="#budget' +
           id +
+          '"><span class="focus shot-' +
+          id +
+          "-" +
+          portrait(id, n) +
           '"><img src="photos/look-' +
-          portraits[n][i] +
-          '-s.webp" alt=""><b>' +
+          portrait(id, n) +
+          '.webp" alt=""></span><b>' +
           (id ? name : "Все вещи") +
           "</b></a>",
       )
