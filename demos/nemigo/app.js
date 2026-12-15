@@ -1043,7 +1043,7 @@
     return rub(Math.min(...available.filter(predicate).map((p) => p.price)));
   }
   const hero =
-    '<div class="hero"><div class="pic left"></div><div class="pic middle"></div><div class="pic right"></div><div class="sticker">ДРОП № 01</div><h1>На трэпе</h1><p>Уличная одежда и аксессуары</p><a class="btn" href="#drop">Смотреть дроп</a><small>Футболки от ' +
+    '<div class="hero"><div class="pic left"></div><div class="pic middle"></div><div class="pic right"></div><div class="sticker">ДРОП № 01</div><h1>На трэпе</h1><p>Одежда, обувь и аксессуары</p><a class="btn" href="#drop">Смотреть дроп</a><small>Футболки от ' +
     minPrice((p) => /футболка/i.test(p.title)) +
     "</small><small>Аксессуары от " +
     minPrice((p) => p.group === 3) +
