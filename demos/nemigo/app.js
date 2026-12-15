@@ -1084,15 +1084,13 @@
     '<p class="caption">Цены за вещь по предложениям магазинов. Фото передают стиль категории.</p><div class="portraits">' +
     budgetSections(n)
       .map(
-        ({ id, name, count }, i) =>
+        ({ id, name }, i) =>
           '<a href="#budget' +
           id +
           '"><img src="photos/look-' +
           portraits[n][i] +
           '-s.webp" alt=""><b>' +
           (id ? name : "Все вещи") +
-          " · " +
-          count +
           "</b></a>",
       )
       .join("") +
