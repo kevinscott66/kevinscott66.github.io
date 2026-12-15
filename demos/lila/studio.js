@@ -324,9 +324,7 @@ function resetDemo() {
 function route() {
   dirty = false;
   data = loadData();
-  if (location.hash === "#nails") return openDir(1);
-  if (location.hash === "#admin" || location.hash === "#master") {
-    if (location.hash === "#master") idx = 1;
+  if (location.hash === "#admin") {
     draft = structuredClone(data);
     panel();
     scrollTo(0, 0);
