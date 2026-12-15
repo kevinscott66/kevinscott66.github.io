@@ -2293,5 +2293,18 @@ nav.categories {
 .shot-5-pin8 img {
   object-position: center top;
 }
-.shot-4-look1 img { object-position: center 30%; }
-.portraits { max-width: 1580px; margin-inline: auto; }
+.shot-4-look1 img {
+  object-position: center 30%;
+}
+.portraits {
+  max-width: 1580px;
+  margin-inline: auto;
+}
+
+.single .shopping.budget {
+  margin: 0 0 20px;
+  padding-top: 2px;
+}
+.single .budget p {
+  line-height: 1.5;
+}
