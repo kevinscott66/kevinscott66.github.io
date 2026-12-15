@@ -760,12 +760,63 @@
     return group + 1;
   }
   const rub = (x) => x.toLocaleString("ru-RU") + " ₽";
+  const budgetOffers = {
+    r5: {
+      price: 2317,
+      name: "Ботинки с пряжками на платформе",
+      note: "Покупательница хвалит фурнитуру и устойчивость. Подошва тяжёлая, верх из искусственной кожи.",
+      rating: "4,8",
+      reviews: "192",
+      url: "https://www.ozon.ru/product/botinki-2767927205/",
+    },
+    a61: {
+      price: 4770,
+      name: "Кроссовки на высокой платформе",
+      note: "Подлинность New Rock не подтверждена. В отзыве о варианте N168-A5 покупательнице понравилась высота подошвы, но привычный размер оказался велик. Доставка заняла около месяца.",
+      rating: "4,9",
+      reviews: "488",
+      url: "https://www.ozon.ru/product/krossovki-new-rock-new-rock-2281760322/",
+    },
+    f32: {
+      price: 2540,
+      name: "Скейт-кеды Demix",
+      note: "Покупатель доволен качеством за эту цену, но коробку не заклеили. Осмотри пару при получении.",
+      rating: "4,8",
+      reviews: "5 835",
+      url: "https://www.ozon.ru/product/kedy-demix-1992836193/",
+    },
+    f40: {
+      price: 2724,
+      name: "Полуботинки Baden",
+      note: "Покупательница отметила мягкую кожу и удобную посадку после дня носки. Ей немного мешал шов на заднике. Каблук 3 см.",
+      rating: "4,9",
+      reviews: "2 543",
+      url: "https://www.ozon.ru/product/botinki-baden-polubotinki-zhenskie-naturalnaya-kozha-832956197/",
+    },
+    g752: {
+      price: 1446,
+      name: "Ветровка оверсайз befree",
+      note: "Покупательнице понравилась посадка. Ветровка пришла сильно мятой, кнопки пластиковые.",
+      rating: "4,9",
+      reviews: "389",
+      url: "https://www.ozon.ru/product/vetrovka-befree-oversayz-s-vorotnikom-stoykoy-i-skrytym-kapyushonom-4533439199/",
+    },
+    f65: {
+      price: 1833,
+      name: "Серое худи на флисе",
+      note: "Покупательница хвалит мягкий тёплый флис. Как ткань перенесёт стирку, пока неизвестно. Наличие молнии уточни у продавца.",
+      rating: "4,9",
+      reviews: "5 913",
+      url: "https://www.ozon.ru/product/hudi-3518793276/",
+    },
+  };
+  budgetOffers["2680"] = budgetOffers.r5;
   const all = Object.entries(inventory).map(([code, [title, group]]) => ({
     section: sectionOf(group, title),
     id: code,
     code,
     title,
-    price: code === "c70" ? 1790 : shopping[code].price,
+    price: code === "c70" ? 1790 : (budgetOffers[code] ?? shopping[code]).price,
     group,
   }));
   const find = (id) =>
@@ -937,7 +988,11 @@
           "<strong>" +
           rub(p.price) +
           '</strong><small class="priceKind">' +
-          (shopping[p.code]?.model ? "Та же серия" : "Цена аналога") +
+          (budgetOffers[p.code]
+            ? "Бюджетный аналог"
+            : shopping[p.code]?.model
+              ? "Та же серия"
+              : "Цена аналога") +
           "</small><b>" +
           p.title +
           "</b><p>" +
@@ -1581,7 +1636,13 @@
       ) {
         listing = externalLink(
           url,
-          (item.model ? "Та же серия" : "Похожий товар") + " · " + market[0],
+          (budgetOffers[code]
+            ? "Другой вариант за " + rub(item.price)
+            : item.model
+              ? "Та же серия"
+              : "Похожий товар") +
+            " · " +
+            market[0],
         );
       }
     }
@@ -1619,7 +1680,32 @@
       "Фото и размеры могут отличаться. Итоговая цена зависит от региона, скидок и способа оплаты. Проверь наличие и доставку у продавца.</p></div>"
     );
   }
+  function budgetDetails(code) {
+    const offer = budgetOffers[code];
+    if (!offer) return "";
+    const url = new URL(offer.url);
+    if (
+      url.origin !== "https://www.ozon.ru" ||
+      url.username ||
+      url.password ||
+      !url.pathname.startsWith("/product/")
+    )
+      return "";
+    return (
+      '<div class="shopping budget">' +
+      externalLink(url, offer.name + " на Ozon") +
+      "<p><b>" +
+      offer.rating +
+      " из 5 · " +
+      offer.reviews +
+      " отзывов</b> по карточке, включая варианты</p><p>" +
+      offer.note +
+      "</p></div>"
+    );
+  }
   function priceNote(code) {
+    if (budgetOffers[code])
+      return "Цена аналога на Ozon по данным поиска от 15.12.2026. На фото другая модель. Проверь актуальную цену и размер по ссылке.";
     const offer = shopping[code];
     if (!offer) return "Цена в демо";
     const source = markets[new URL(offer.url).hostname][0];
@@ -1655,13 +1741,19 @@
       "</a><h2>" +
       p.title +
       "</h2>" +
-      (models[p.code] ? "<p>" + models[p.code] + "</p>" : "") +
+      (models[p.code]
+        ? "<p>" +
+          (budgetOffers[p.code] ? "На фото — " : "") +
+          models[p.code] +
+          "</p>"
+        : "") +
       '<div class="price">' +
       rub(p.price) +
       "</div>" +
       '<small class="demoPrice">' +
       priceNote(p.code) +
       "</small>" +
+      budgetDetails(p.code) +
       "<fieldset><legend>Размер</legend>" +
       size
         .map(
