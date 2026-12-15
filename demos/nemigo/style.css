@@ -2301,10 +2301,70 @@ nav.categories {
   margin-inline: auto;
 }
 
-.single .shopping.budget {
-  margin: 0 0 20px;
-  padding-top: 2px;
+.single .price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 8px;
 }
-.single .budget p {
-  line-height: 1.5;
+.single .price small,
+.single .budget small,
+.single .budget em {
+  color: #5d5a54;
+  font:
+    500 13px/1.45 inter,
+    sans-serif;
+}
+.single .budget {
+  font:
+    600 16px/1.4 inter,
+    sans-serif;
+}
+.single .budget p,
+.single .shopping p {
+  margin: 4px 0 8px;
+  font:
+    400 14px/1.5 inter,
+    sans-serif;
+}
+.single .budget a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+.single details {
+  border-top: 1px solid #ccc9c2;
+}
+.single details summary {
+  min-height: 48px;
+  font:
+    600 15px inter,
+    sans-serif;
+}
+.single details[open] {
+  padding-bottom: 14px;
+}
+.single .budget summary {
+  justify-content: flex-start;
+  gap: 16px;
+}
+.single .budget summary:after {
+  margin-left: auto;
+}
+.single .budget details {
+  border-bottom: 1px solid #ccc9c2;
+}
+.single .shopping {
+  border-top: 0;
+  padding: 0;
+}
+.single .shopping summary {
+  min-height: 48px;
+}
+.single fieldset {
+  margin-top: 10px;
 }

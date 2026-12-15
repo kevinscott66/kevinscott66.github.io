@@ -772,7 +772,7 @@
     a61: {
       price: 4770,
       name: "Кроссовки на высокой платформе",
-      note: "Подлинность New Rock не подтверждена. В отзыве о варианте N168-A5 покупательнице понравилась высота подошвы, но привычный размер оказался велик. Доставка заняла около месяца.",
+      note: "В отзыве о варианте N168-A5 покупательнице понравилась высота подошвы, но привычный размер оказался велик. Доставка заняла около месяца.",
       rating: "4,9",
       reviews: "488",
       url: "https://www.ozon.ru/product/krossovki-new-rock-new-rock-2281760322/",
@@ -1636,13 +1636,9 @@
       ) {
         listing = externalLink(
           url,
-          (budgetOffers[code]
-            ? "Другой вариант за " + rub(item.price)
-            : item.model
-              ? "Та же серия"
-              : "Похожий товар") +
-            " · " +
-            market[0],
+          budgetOffers[code]
+            ? market[0] + " за " + rub(item.price)
+            : "Смотреть на " + market[0],
         );
       }
     }
@@ -1654,30 +1650,32 @@
         return externalLink(url, name);
       })
       .join("");
-    const hint =
-      code === "g752"
-        ? "Аналог — Columbia Discovery Loop. "
-        : code === "f40"
-          ? "Вариант 1461 Vegan Mono Felix. "
-          : code === "d02"
-            ? "Аналог — Sony MDR-ZX110AP. "
-            : code === "394"
-              ? "Вариант Indigo Blues. "
-              : code === "a61"
-                ? "Вариант M-106N-C98. "
-                : code === "r5"
-                  ? "Вариант M-106-S120. "
-                  : "";
+    const variant = {
+      g752: "Columbia Discovery Loop",
+      f40: "1461 Vegan Mono Felix",
+      d02: "Sony MDR-ZX110AP",
+      394: "Indigo Blues",
+      a61: "M-106N-C98",
+      r5: "M-106-S120",
+    }[code];
+    const budget = budgetOffers[code];
     return (
       '<div class="shopping">' +
-      listing +
-      "<details" +
-      (listing ? "" : " open") +
-      "><summary>Поиск на маркетплейсах</summary><div>" +
+      (!budget ? (variant ? "<p>" + variant + "</p>" : "") + listing : "") +
+      "<details><summary>" +
+      (budget ? "Другие предложения" : "Поиск на маркетплейсах") +
+      "</summary>" +
+      (budget
+        ? (variant ? "<p>" + variant + "</p>" : "") +
+          listing +
+          "<p>Поиск на маркетплейсах</p>"
+        : "") +
+      "<div>" +
       links +
-      "</div></details><p>" +
-      hint +
-      "Фото и размеры могут отличаться. Итоговая цена зависит от региона, скидок и способа оплаты. Проверь наличие и доставку у продавца.</p></div>"
+      "</div></details>" +
+      "<details><summary>Цена и доставка</summary><p>" +
+      priceNote(code) +
+      "</p><p>Проверь размер, наличие и стоимость доставки у продавца. Цена зависит от региона и способа оплаты.</p><p>В демо можно выбрать самовывоз с примеркой или курьера. Размеры условные, заказ не отправляется.</p></details></div>"
     );
   }
   function budgetDetails(code) {
@@ -1692,38 +1690,36 @@
     )
       return "";
     return (
-      '<div class="shopping budget">' +
-      externalLink(url, offer.name + " на Ozon") +
-      "<p><b>" +
+      '<div class="budget"><div class="offerTitle">' +
+      offer.name +
+      "</div>" +
+      (code === "a61" ? "<p>Подлинность New Rock не подтверждена.</p>" : "") +
+      externalLink(url, "Смотреть на Ozon") +
+      "<details><summary><b>" +
       offer.rating +
-      " из 5 · " +
+      " из 5</b><em>" +
       offer.reviews +
-      " отзывов</b> по карточке, включая варианты</p><p>" +
+      " отзывов</em></summary><p>" +
       offer.note +
-      "</p></div>"
+      "</p><small>Отзывы на Ozon могут относиться к разным вариантам товара.</small></details></div>"
     );
   }
   function priceNote(code) {
-    if (budgetOffers[code])
-      return "Цена аналога на Ozon по данным поиска от 15.12.2026. На фото другая модель. Проверь актуальную цену и размер по ссылке.";
     const offer = shopping[code];
     if (!offer) return "Цена в демо";
-    const source = markets[new URL(offer.url).hostname][0];
-    const label = offer.model ? "Цена той же серии" : "Цена аналога";
-    return [
-      label,
-      source,
-      offer.via === "Магазин"
-        ? "страница магазина"
+    const source = budgetOffers[code]
+      ? "Поиск по Ozon"
+      : offer.via === "Магазин"
+        ? "Сайт продавца"
         : offer.via === "Поиск"
-          ? "из поисковой выдачи, цена могла измениться"
-          : "Яндекс Товары",
-      "сбор цен 15.12.2026",
-      offer.promo ? "со скидкой" : "",
-      offer.imported ? "из-за границы" : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
+          ? "Поисковая выдача"
+          : "Яндекс Товары";
+    return (
+      source +
+      ", 15.12.2026." +
+      (!budgetOffers[code] && offer.promo ? " Учтена скидка." : "") +
+      (!budgetOffers[code] && offer.imported ? " Доставка из-за границы." : "")
+    );
   }
   function product(p) {
     const size = sizes[p.group],
@@ -1743,16 +1739,19 @@
       "</h2>" +
       (models[p.code]
         ? "<p>" +
-          (budgetOffers[p.code] ? "На фото — " : "") +
+          (budgetOffers[p.code] || !shopping[p.code]?.model ? "На фото " : "") +
           models[p.code] +
           "</p>"
         : "") +
       '<div class="price">' +
       rub(p.price) +
-      "</div>" +
-      '<small class="demoPrice">' +
-      priceNote(p.code) +
-      "</small>" +
+      "<small>" +
+      (budgetOffers[p.code]
+        ? "Похожая модель"
+        : shopping[p.code]?.model
+          ? "Та же серия"
+          : "Цена аналога") +
+      "</small></div>" +
       budgetDetails(p.code) +
       "<fieldset><legend>Размер</legend>" +
       size
@@ -1779,7 +1778,7 @@
       (fav.has(p.id) ? "Убрать из избранного" : "В избранное") +
       "</button>" +
       shoppingLinks(p.code) +
-      '<p class="note">Размеры и доставка в демо условные.</p><details><summary>Получение и примерка</summary><p>В демо можно выбрать самовывоз с примеркой или курьера. Реальные заказы не создаются.</p></details></article></section><section class="night">' +
+      '</article></section><section class="night">' +
       row("Дополнить образ", "В каталог", "items") +
       products(
         [1, 0, 2, 3]
@@ -1866,7 +1865,7 @@
         check ? "В корзину" : "За покупками",
         check ? "bag" : "items",
       ) +
-      '<p class="caption">Демозаказ по ценам моделей и аналогов. Доставка условная · Итого ' +
+      '<p class="caption">Демозаказ по ценам моделей и аналогов. Доставка условная. Итого ' +
       rub(due) +
       '</p><div class="basket"><div>' +
       list +
@@ -1874,7 +1873,7 @@
       rub(total) +
       "</strong></div>" +
       (check
-        ? '<fieldset class="delivery"><legend>Доставка по Москве · демо</legend>' +
+        ? '<fieldset class="delivery"><legend>Доставка по Москве</legend>' +
           [
             ["pickup", "Самовывоз с примеркой, бесплатно"],
             ["courier", "Курьер, " + rub(courierFee)],
