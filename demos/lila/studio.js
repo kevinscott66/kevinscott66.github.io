@@ -324,18 +324,11 @@ function resetDemo() {
 function route() {
   dirty = false;
   data = loadData();
-  const master = location.hash === "#master";
-  const live = master || location.hash === "#nails";
-  main.classList.toggle("live", live);
-  if (live) {
-    main.innerHTML = '<nav><a href="#home">К направлениям</a>' +
-      (master ? '<a href="#nails">Маникюр</a>' : '<a href="#master">Кабинет мастера</a>') +
-      '</nav>';
-    const frame = document.createElement('iframe');
-    frame.title = master ? "Кабинет мастера" : "Маникюр";
-    frame.src = "https://lila-68180109.dobropalm.workers.dev/" + (master ? "admin" : "");
-    main.append(frame);
-    scrollTo(0,0);
+  // Keep the original manicure bookmarks working.
+  if (location.hash === "#nails" || location.hash === "#master") {
+    location.replace(location.hash === "#master"
+      ? "https://lila.dobropalm.tech/admin"
+      : "https://lila.dobropalm.tech/");
     return;
   }
   if (location.hash === "#admin") {
