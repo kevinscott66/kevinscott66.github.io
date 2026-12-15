@@ -57,6 +57,16 @@ export const mainProjects = [
 ];
 export const other = [
   {
+    id: "nemigo",
+    name: "Nemigo",
+    nameEn: "Nemigo",
+    image: "nemigo-demo.webp",
+    type: "own",
+    ru: "Демо магазина уличной одежды. Подберите вещи по бюджету, сохраните понравившиеся модели и оформите пробный заказ без оплаты.",
+    en: "Streetwear store demo in Russian. Filter by budget, save favorites and try checkout without making a payment.",
+    link: "/demos/nemigo/",
+  },
+  {
     id: "ritm",
     name: "RITM FIT",
     nameEn: "RITM FIT",
