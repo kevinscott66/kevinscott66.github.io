@@ -340,17 +340,12 @@
     main {
       overflow-wrap: anywhere;
     }
-    html,body {max-width:100%; overflow-x:hidden; overflow-x:clip; overscroll-behavior-x:none}
-    @media(pointer:coarse){html,body{touch-action:pan-y pinch-zoom}}
-    main,button,input,textarea,.row>* {min-width:0;max-inline-size:100%}
-    main {max-inline-size:min(100%,480px)}
-    @media(max-width:360px){main{padding-inline:14px}.row{flex-wrap:wrap}}
   </style>
   <main></main>
-  <script src="views.js?v=7"></script>
+  <script src="views.js"></script>
   <link rel="stylesheet" href="calendar.css?v=3" />
   <dialog id="calendar" aria-labelledby="heading"></dialog>
   <script src="calendar.js?v=4"></script>
-  <script src="studio.js?v=7"></script>
+  <script src="studio.js?v=4"></script>
   <script src="events.js"></script>
 </html>
