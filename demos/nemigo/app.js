@@ -744,9 +744,24 @@
     d23: "Dark Alloy Super Baggy",
     d22: "Bershka Super Baggy",
   };
-  const groups = ["Верх", "Брюки и юбки", "Обувь", "Аксессуары"];
+  // Раздел витрины не определяет размерную сетку.
+  const groups = [
+    "Худи, свитеры и куртки",
+    "Брюки и юбки",
+    "Обувь",
+    "Аксессуары",
+    "Футболки и лонгсливы",
+    "Гетры, гольфы и колготки",
+  ];
+  const minSection = 5;
+  function sectionOf(group, title) {
+    if (group === 0 && /футболка|лонгслив|кроп-топ/i.test(title)) return 5;
+    if (group === 3 && /гетры|гольфы|колготки/i.test(title)) return 6;
+    return group + 1;
+  }
   const rub = (x) => x.toLocaleString("ru-RU") + " ₽";
   const all = Object.entries(inventory).map(([code, [title, group]]) => ({
+    section: sectionOf(group, title),
     id: code,
     code,
     title,
@@ -770,6 +785,7 @@
   let current = "",
     limit = 5000;
   const brands = [
+    "As You Can See",
     "New Rock",
     "Carhartt WIP",
     "Minga London",
@@ -805,31 +821,69 @@
           "<option " + (value === v ? "selected" : "") + ">" + v + "</option>",
       )
       .join("");
-  const filterBar = () =>
-    '<div class="refine">' +
-    Object.entries({
-      style: ["Стиль", [...new Set(available.flatMap(tags))]],
-      price: ["Цена до, ₽", [2000, 3000, 5000]],
-      size: ["Размер", [...new Set(sizes.flat())]],
-      brand: [
-        "Бренд",
-        [...new Set(available.map(brand).filter(Boolean))].sort(),
-      ],
-    })
-      .map(
-        ([key, [label, values]]) =>
-          '<select aria-label="' +
-          label +
-          '" data-filter="' +
-          key +
-          '"><option value="">' +
-          label +
-          "</option>" +
-          options(values.map(String), filters[key]) +
-          "</select>",
-      )
-      .join("") +
-    "<button data-reset>Сбросить</button></div>";
+  const facets = {
+    price: ["Цена до, ₽", (p, v) => p.price <= Number(v)],
+    size: ["Размер", (p, v) => sizes[p.group].includes(v)],
+    style: ["Детали", (p, v) => tags(p).includes(v)],
+    brand: ["Бренд", (p, v) => brand(p) === v],
+  };
+  function passes(p, skip) {
+    return Object.entries(facets).every(
+      ([key, [, test]]) =>
+        key === skip || !filters[key] || test(p, filters[key]),
+    );
+  }
+  function filterBar(base) {
+    if (!base.length) return "";
+    const values = {
+      price: ["1000", "2000", "3000", "5000", "10000", "20000"],
+      size: [...new Set(sizes.flat())],
+      style: [...new Set(base.flatMap(tags))],
+      brand: [...new Set(base.map(brand).filter(Boolean))].sort(),
+    };
+    return (
+      '<div class="refine">' +
+      Object.entries(facets)
+        .map(([key, [label, test]]) => {
+          const pool = base.filter((p) => passes(p, key));
+          const choices = values[key]
+            .map((value) => {
+              const count = pool.filter((p) => test(p, value)).length;
+              if (!count && filters[key] !== value) return "";
+              const name = key === "price" ? "До " + rub(+value) : value;
+              return (
+                '<option value="' +
+                value +
+                '" ' +
+                (filters[key] === value ? "selected" : "") +
+                ">" +
+                name +
+                " (" +
+                count +
+                ")</option>"
+              );
+            })
+            .join("");
+          if (!choices) return "";
+          return (
+            '<select aria-label="' +
+            label +
+            '" data-filter="' +
+            key +
+            '"><option value="">' +
+            label +
+            "</option>" +
+            choices +
+            "</select>"
+          );
+        })
+        .join("") +
+      (Object.values(filters).some(Boolean)
+        ? "<button data-reset>Сбросить фильтры</button>"
+        : "") +
+      "</div>"
+    );
+  }
   const observer =
     window.IntersectionObserver &&
     new IntersectionObserver(
@@ -887,27 +941,41 @@
           "</small><b>" +
           p.title +
           "</b><p>" +
-          (models[p.code] || groups[p.group]) +
+          (models[p.code] || groups[p.section - 1]) +
           "</p></a>",
       )
       .join("") +
     "</div>";
-  const tabs = (a, k, prefix) =>
-    '<div class="filters">' +
-    a
-      .map(
-        (s, i) =>
-          '<a class="' +
-          (k == i ? "active" : "") +
-          '" href="#' +
-          prefix +
-          i +
-          '">' +
-          s +
-          "</a>",
-      )
-      .join("") +
-    "</div>";
+  function sections(max = Infinity) {
+    const pool = available.filter((p) => p.price <= max);
+    return ["Все", ...groups]
+      .map((name, id) => ({
+        id,
+        name,
+        count: id ? pool.filter((p) => p.section === id).length : pool.length,
+      }))
+      .filter((s) => s.count >= minSection);
+  }
+  function tabs(k) {
+    return (
+      '<nav class="filters categories" aria-label="Категории">' +
+      sections()
+        .map(
+          ({ id, name, count }) =>
+            '<a href="#items' +
+            id +
+            '" ' +
+            (k === id ? 'class="active" aria-current="page"' : "") +
+            ">" +
+            name +
+            " <span>" +
+            count +
+            "</span></a>",
+        )
+        .join("") +
+      "</nav>"
+    );
+  }
   const row = (a, b, h) =>
     '<div class="row"><h2>' +
     a +
@@ -934,6 +1002,10 @@
       .replaceAll("ё", "е")
       .replace(/нью\s*рок[аи]?|new\s*rock/g, "newrock")
       .replace(/зипк[иуа]|зип худи/g, "зипк")
+      .replace(/лонгслив[ыа]?/g, "лонгслив")
+      .replace(/свитер[аы]?/g, "свитер")
+      .replace(/сумк[аиу]/g, "сумк")
+      .replace(/ремни|ремень/g, "ремн")
       .replace(/джинс[ыа]/g, "джинс")
       .replace(/гетр[ыа]/g, "гетр")
       .replace(/футболк[иуа]/g, "футболк")
@@ -950,13 +1022,14 @@
       " " +
       p.title +
       " " +
-      (p.group === 1 ? "" : groups[p.group]) +
+      (p.group === 3 ? "аксессуары" : p.group === 0 ? "верх" : "") +
       (p.group === 1 ? " низ" : "") +
       (collections[0].includes(p.code) ? " Гараж 17" : "");
     if (p.group === 1 && /джинс|бэгги/i.test(p.title))
       keywords += " джинсы бэгги baggy";
-    if (p.code === "1546") keywords += " джинсы бэгги";
+    if (p.group === 1 && !/юбк/i.test(p.title)) keywords += " брюки штаны";
     if (/зипк/i.test(p.title)) keywords += " zip худи";
+
     if (p.group === 2) keywords += " обувь";
     if (/кед|кроссов/i.test(p.title)) keywords += " кроссовки";
     return normal(q)
@@ -966,7 +1039,9 @@
   const search = () => {
     Object.keys(filters).forEach((k) => (filters[k] = ""));
     let q = query.value.trim().slice(0, 80).toWellFormed();
-    location.hash = q ? "search=" + encodeURIComponent(q) : "items";
+    const next = q ? "search=" + encodeURIComponent(q) : "items";
+    if (location.hash === "#" + next) draw();
+    else location.hash = next;
   };
   query.form.onsubmit = (e) => {
     e.preventDefault();
@@ -978,13 +1053,14 @@
       location.hash = "items";
   });
   const line =
-    '<div class="line"><a href="#items">Каталог</a>' +
-    ["Худи", "Зипки", "Футболки", "Джинсы"]
+    '<div class="line">' +
+    sections()
       .map(
-        (g) => '<a href="#search=' + encodeURIComponent(g) + '">' + g + "</a>",
+        ({ id, name }) =>
+          '<a href="#items' + id + '">' + (id ? name : "Каталог") + "</a>",
       )
       .join("") +
-    '<a href="#items3">Обувь</a><a href="#items4">Аксессуары</a></div>';
+    "</div>";
   const portraits = {
     5000: ["r37", "pin8", "look4", "pin6"],
     3000: ["pin2", "noise", "pin7", "look4"],
@@ -1006,23 +1082,29 @@
       .join("") +
     "</div>" +
     '<p class="caption">Цены за вещь по предложениям магазинов. Фото передают стиль категории.</p><div class="portraits">' +
-    portraits[n]
+    budgetSections(n)
       .map(
-        (photo, i) =>
+        ({ id, name, count }, i) =>
           '<a href="#budget' +
-          (!available.some((p) => p.group === i && p.price <= n) ? 0 : i + 1) +
-          '">' +
-          '<img src="photos/look-' +
-          photo +
-          '-s.webp" alt="">' +
-          "<b>" +
-          (!available.some((p) => p.group === i && p.price <= n)
-            ? "Все вещи"
-            : groups[i]) +
+          id +
+          '"><img src="photos/look-' +
+          portraits[n][i] +
+          '-s.webp" alt=""><b>' +
+          (id ? name : "Все вещи") +
+          " · " +
+          count +
           "</b></a>",
       )
       .join("") +
     "</div>";
+  function budgetSections(n) {
+    const options = sections(n);
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    return order
+      .map((id) => options.find((s) => s.id === id))
+      .filter(Boolean)
+      .slice(0, 4);
+  }
   const home = () =>
     hero +
     line +
@@ -1038,22 +1120,20 @@
       q = searching ? decode(key) : "",
       store = key === "store",
       drop = key === "drop";
-    let a = available.filter((p) =>
+    const base = available.filter((p) =>
       searching
         ? matches(p, q)
         : store
           ? collections[0].includes(p.code)
           : drop
             ? collections[1].includes(p.code)
-            : !k || p.group === k - 1,
+            : !k || p.section === k,
     );
-    a = a.filter(
-      (p) =>
-        (!filters.style || tags(p).includes(filters.style)) &&
-        (!filters.price || p.price <= +filters.price) &&
-        (!filters.size || sizes[p.group].includes(filters.size)) &&
-        (!filters.brand || brand(p) === filters.brand),
-    );
+    let a = base.filter((p) => passes(p));
+    if (base.length && !a.length) {
+      Object.keys(filters).forEach((key) => (filters[key] = ""));
+      a = base.slice();
+    }
     page = Math.max(1, Math.min(page, Math.ceil(a.length / 12)));
     let title = searching
       ? "Результаты поиска"
@@ -1086,12 +1166,8 @@
     return (
       "<section>" +
       row(title, "На главную", "home") +
-      (searching
-        ? ""
-        : store || drop
-          ? ""
-          : tabs(["Все", ...groups], k, "items")) +
-      filterBar() +
+      (searching ? "" : store || drop ? "" : tabs(k)) +
+      filterBar(base) +
       (a.length
         ? sortMenu(a.length) +
           products(a.slice((page - 1) * 12, page * 12)) +
@@ -1111,23 +1187,54 @@
       );
     }
     if (
-      /^(?:(?:items[0-4]?|drop|store)(?:&page=[1-9]\d?)?|budget[0-4]|home|saved|bag|checkout|done|looks?\d*|product[a-z0-9_]+)$/.test(
+      /^(?:(?:items[0-6]?|drop|store)(?:&page=[1-9]\d?)?|budget[0-6]|home|saved|bag|checkout|done|looks?\d*|product[a-z0-9_]+)$/.test(
         raw,
       )
     )
       return raw;
     return "home";
   }
+  let entryId;
+  function backLink(h, canReturn) {
+    if (h === "home" || h === "done") return "";
+    const product = h.startsWith("product") && find(h.slice(7));
+    const fallback = product
+      ? "items" + product.section
+      : h === "checkout"
+        ? "bag"
+        : h.startsWith("search=")
+          ? "items"
+          : "home";
+    const text = canReturn
+      ? "Назад"
+      : product
+        ? "К категории"
+        : fallback === "bag"
+          ? "В корзину"
+          : fallback === "items"
+            ? "В каталог"
+            : "На главную";
+    return (
+      '<a class="returnLink" ' +
+      (canReturn ? "data-return " : "") +
+      'href="#' +
+      fallback +
+      '"><img src="assets/arrow-right.svg" alt="">' +
+      text +
+      "</a>"
+    );
+  }
   function draw() {
     const pageRoute = route();
+    const previous = history.state;
+    const canReturn = previous?.nemigoId ? previous.canReturn : !!entryId;
+    const next = previous?.nemigoId || crypto.randomUUID();
+    if (entryId && entryId !== next) positions.set(entryId, scrollY);
+    entryId = next;
+    if (positions.size > 80) positions.delete(positions.keys().next().value);
     if (location.hash && location.hash !== "#" + pageRoute)
       history.replaceState(null, "", "#" + pageRoute);
-    if (positions.size > 80) positions.delete(positions.keys().next().value);
-    if (current !== location.hash) {
-      positions.set(current, scrollY);
-      current = location.hash;
-    }
-
+    current = location.hash;
     let h = pageRoute,
       k = Number(h.split("&")[0].match(/\d+/)?.[0] || 0),
       s = "";
@@ -1141,7 +1248,7 @@
       h = "items" + (k || "");
       history.replaceState(null, "", "#" + h);
       current = location.hash;
-      positions.delete(current);
+      positions.delete(entryId);
     }
     if (h === "home") s = home();
     else if (h.startsWith("product") && find(h.slice(7)))
@@ -1173,15 +1280,19 @@
             : h === "checkout"
               ? "Оформление"
               : "Каталог") + " | NEMIGO";
-    main.innerHTML = s;
+    history.replaceState(
+      { nemigoId: entryId, canReturn, filters: { ...filters }, order, limit },
+      "",
+    );
+    main.innerHTML = backLink(h, canReturn) + s;
     observePhotos();
     counters();
     query.value = h.startsWith("search=") ? decode(h) : "";
-    scrollTo(0, positions.get(current) || 0);
+    scrollTo(0, positions.get(entryId) || 0);
   }
   function refresh() {
-    positions.delete(current);
-    history.replaceState(null, "", location.hash.split("&page=")[0]);
+    positions.delete(entryId);
+    history.replaceState(history.state, "", location.hash.split("&page=")[0]);
     current = location.hash;
     draw();
   }
@@ -1246,6 +1357,7 @@
       document.querySelector("#selected").innerHTML = budget(
         (limit = +b.dataset.price),
       );
+      history.replaceState({ ...history.state, limit }, "");
       main
         .querySelector("[data-price='" + limit + "']")
         .focus({ preventScroll: true });
@@ -1527,9 +1639,9 @@
       '<section class="detail single">' +
       photo +
       '<article><a class="back" href="#items' +
-      (p.group + 1) +
+      p.section +
       '">Каталог / ' +
-      groups[p.group] +
+      groups[p.section - 1] +
       "</a><h2>" +
       p.title +
       "</h2>" +
@@ -1735,15 +1847,38 @@
   }
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link || link.closest(".pager") || link.closest(".filters")) return;
+    if (
+      !link ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (link.hasAttribute("data-return")) {
+      event.preventDefault();
+      history.back();
+      return;
+    }
+    if (link.closest(".pager")) return;
     if (/^#(items|store|drop|search)/.test(link.hash)) {
       Object.keys(filters).forEach((k) => (filters[k] = ""));
-      positions.delete(link.hash);
+      if (link.hash === location.hash) positions.delete(entryId);
       if (link.hash === location.hash) draw();
     }
   });
   history.scrollRestoration = "manual";
   document.querySelector("dialog").onclick = (e) => e.currentTarget.close();
-  window.onhashchange = draw;
-  draw();
+  function navigate() {
+    const state = history.state;
+    if (state?.filters) {
+      for (const key of Object.keys(filters))
+        filters[key] = state.filters[key] || "";
+      order = state.order || "";
+      limit = state.limit || 5000;
+    }
+    draw();
+  }
+  window.onhashchange = navigate;
+  navigate();
 })();
