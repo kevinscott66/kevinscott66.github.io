@@ -6,11 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>ВахтаХоз · Демо без регистрации</title>
 <meta name="description" content="Попробуйте ВахтаХоз на примере двух вымышленных баз. Управляйте складом, партиями, задачами смены и журналами без входа.">
-<link rel="stylesheet" href="style.css">
-<script src="demo.js" defer></script>
+<link rel="stylesheet" href="style.css?v=a4fee141e2cd">
+<script src="demo.js?v=ea88c5308d39" defer></script>
 </head>
 <body>
 <header><a href="/ru/#vahtahoz">В портфолио</a><button id="info">Демо ВахтаХоз</button><button id="reset">Сбросить</button></header>
+<div id="problem" role="alert" hidden>Демо загружается дольше обычного. Проверьте соединение. <button id="retry">Повторить загрузку</button></div>
 <iframe title="ВахтаХоз" sandbox="allow-scripts allow-downloads" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe>
 <dialog>
 <h1>Демо ВахтаХоз</h1>

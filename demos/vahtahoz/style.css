@@ -10,3 +10,5 @@ dialog::backdrop{background:#0009}
 h1{font-size:21px;margin:0}
 dialog button{background:#5eead4;color:#082323;width:100%;border-radius:12px}
 @media(max-width:370px){header{font-size:12px}}
+#problem{padding:10px 4vw;background:#192637}
+#retry{font-weight:650;color:#5eead4}
