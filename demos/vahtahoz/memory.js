@@ -20,7 +20,7 @@ else {
     window.removeEventListener('message', receive);
     for (const [k,v] of event.data.snapshot || []) entries.set(k,v);
     const script = document.createElement('script');
-    script.src = 'app.js';
+    script.src = 'app.js?v=1f1ff69ff3e5';
     document.head.append(script);
   });
   parent.postMessage('ready', '*');

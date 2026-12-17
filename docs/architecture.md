@@ -196,4 +196,6 @@ Both homepages link to /demos/vahtahoz/. The Russian demo adapts the MIT-license
 
 Keep production configuration, authentication, team administration, service workers, system notifications and network access out of this build. The child CSP blocks connections and inline script handlers. Buttons use a static action table. HTML sinks pass through DOMPurify 3.5.1. SheetJS 0.20.3 runs locally on demand. Only use fictional files for import. Recheck both the wrapper and workspace on desktop and mobile after upstream changes.
 
+After changing demo assets run `python3 tools/version_vahtahoz.py` before testing. Content hashes propagate through the local script and frame dependencies to the entry page. The parent offers a retry after 15 seconds without a render acknowledgement.
+
 The KOM17 home capture uses the Mini App at b00f21f6 with a local Telegram stub and fictional data. Keep the device WebP, full PNG, optimized variants, case pages and versioned links in sync when replacing it.

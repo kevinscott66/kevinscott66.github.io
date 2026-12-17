@@ -5590,7 +5590,7 @@ function ensureXlsx(){
   // XLSX вынесен в отдельный файл, грузится ТОЛЬКО при экспорте Excel — главная страница вдвое легче
   window._xlsxLoading = new Promise((resolve,reject)=>{
     const s=document.createElement("script");
-    s.src="./xlsx.js";
+    s.src="xlsx.js?v=6dd1dc67c20e";
     s.onload=()=>{ window._xlsxLoading=null; window.XLSX ? resolve(window.XLSX) : reject(new Error("XLSX не инициализировался")); };
     s.onerror=()=>{ window._xlsxLoading=null; reject(new Error("Не удалось загрузить библиотеку Excel (нужна сеть)")); };
     document.head.appendChild(s);
@@ -7610,3 +7610,4 @@ bindActions();
 applyTheme();
 nav("dashboard");
 hideSplash();
+parent.postMessage('rendered', new URL(document.URL).origin);

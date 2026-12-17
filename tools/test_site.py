@@ -12,6 +12,13 @@ from sync_assets import sync
 
 
 class DemoScriptPolicies(unittest.TestCase):
+    def test_vahtahoz_cache_keys(self):
+        from version_vahtahoz import DEMO, DEPENDENCIES, versioned
+        for name in DEPENDENCIES:
+            with self.subTest(asset=name):
+                self.assertEqual((DEMO / name).read_text(), versioned(name),
+                                 'Run python3 tools/version_vahtahoz.py')
+
     def test_vahtahoz_sandbox_and_rendering(self):
         demo = ROOT / 'demos/vahtahoz'
         self.assertIn('sandbox="allow-scripts allow-downloads"', (demo / 'index.html').read_text())
