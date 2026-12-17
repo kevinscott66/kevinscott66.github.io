@@ -49,7 +49,7 @@ export function ProjectJourney({ lang, ru }) {
           </div>
           <a
             className="project-screen"
-            href={"/assets/media/" + p.image}
+            href={"/assets/media/" + p.image + (p.id === "kom17" ? "?v=b00f21f6" : "")}
             target="_blank"
             rel="noreferrer"
             aria-label={

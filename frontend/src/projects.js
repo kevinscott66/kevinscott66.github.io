@@ -43,12 +43,12 @@ export const mainProjects = [
     image: "kom17-miniapp-demo.png",
     ru: [
       "Сообщество. В одном приложении.",
-      "Мини-приложение: группы, профиль, баланс и управление защитой. На экране — отдельная локальная версия с вымышленными данными.",
+      "Мини-приложение: группы, профиль, баланс, награды и команды. На экране — отдельная локальная версия с вымышленными данными.",
       "Мой вклад — правила продукта и проверка сценариев с ИИ. Собственный проект; показанные записи не являются метриками использования.",
     ],
     en: [
       "Community. One application.",
-      "Mini App: groups, profile, balance and moderation settings. This capture uses an isolated local build with fictional data.",
+      "Mini App: groups, profile, balance, rewards and commands. This capture uses an isolated local build with fictional data.",
       "My contribution is product rules and scenario checks with AI. A personal project; displayed records are not usage metrics.",
     ],
     case: "kom17",
@@ -111,9 +111,9 @@ export const other = [
     name: "VahtaHoz",
     image: "vahtahoz-stock.jpg",
     type: "own",
-    ru: "Собственный складской учёт: приход, выдача запасов и задачи вахтовых команд. Разработка с ИИ.",
-    en: "Personal inventory project: stock receipt, issue and crew tasks. AI-assisted implementation.",
-    link: "https://vahta.razvedchick.ru/vahtahoz.html",
+    ru: "Демо без входа. Примите товар, выдайте его бригаде и проверьте остаток в журнале.",
+    en: "Try the Russian demo without signing in. Receive stock, issue supplies and check the activity log.",
+    link: "/demos/vahtahoz/",
   },
   {
     id: "viora",

@@ -189,3 +189,9 @@ Payload and browser measurements are task-specific evidence, not live audience m
 The project card opens `/demos/icecream/` with the same single arrow as other cards. The demo footer links to the standalone [ice cream storefront source](https://github.com/kevinscott66/icecream-storefront-demo). The deployed snapshot at `/demos/icecream/` mirrors that repository's `site/` plus its font license notices. Refresh those files as a unit from a reviewed public revision. The portfolio screenshot comes from the same demo.
 
 The demo keeps the storefront carousel, product cards, cart and checkout. Its catalog and prices are examples. Cart state lives in memory and the receipt is rendered locally. The HTML policy blocks external requests and form submissions. The production backend, seller tooling, contacts and project history are outside this demo.
+
+## VahtaHoz and KOM17 previews
+
+Both homepages link to /demos/vahtahoz/. The static Russian demo uses only synthetic inventory and tasks in page memory. It has no authentication, external requests or persistent storage. Reset and reload both restore the starting scenario.
+
+The KOM17 home capture uses the Mini App at b00f21f6 with a local Telegram stub and fictional data. Keep the device WebP, full PNG, optimized variants, case pages and versioned links in sync when replacing it.
