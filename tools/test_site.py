@@ -28,7 +28,7 @@ class DemoScriptPolicies(unittest.TestCase):
                     self.assertIn(f"'sha256-{digest}'", scripts)
 
     def test_demo_views_have_no_inline_handlers(self):
-        for folder in ('lila', 'forma', 'dom', 'ritm', 'nemigo'):
+        for folder in ('vahtahoz', 'lila', 'forma', 'dom', 'ritm', 'nemigo'):
             for path in (ROOT / 'demos' / folder).iterdir():
                 if path.suffix in ('.js', '.html'):
                     with self.subTest(path=path):

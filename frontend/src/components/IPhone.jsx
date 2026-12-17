@@ -7,7 +7,7 @@ export function IPhone({ project, alt, compact = false }) {
       <div className="iphone-side iphone-power" aria-hidden="true" />
       <div className="iphone-face">
         <img
-          src={`/assets/media/devices/iphone-${project}-display${compact ? "-240" : ""}.webp`}
+          src={`/assets/media/devices/iphone-${project}-display${compact ? "-240" : ""}.webp${project === "kom17" ? "?v=b00f21f6" : ""}`}
           className="portrait"
           alt={alt}
           width={size[0]}
