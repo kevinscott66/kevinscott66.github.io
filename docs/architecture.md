@@ -192,6 +192,8 @@ The demo keeps the storefront carousel, product cards, cart and checkout. Its ca
 
 ## VahtaHoz and KOM17 previews
 
-Both homepages link to /demos/vahtahoz/. The static Russian demo uses only synthetic inventory and tasks in page memory. It has no authentication, external requests or persistent storage. Reset and reload both restore the starting scenario.
+Both homepages link to /demos/vahtahoz/. The Russian demo adapts the MIT-licensed VahtaHoz v261 UI and local logic from kevinscott66/bazahoz at 761cd1e31c1653e9c654d7548504101607c769c4. workspace.html runs inside a sandbox with scripts and downloads only. memory.js uses a Map in the opaque frame. Switching bases transfers the snapshot to the parent in memory. Reset and reload restore the fictional shift in seed.js. The catalogue shares new names at zero quantity. Stock and journal balances belong to each base. Tasks are shared.
+
+Keep production configuration, authentication, team administration, service workers, system notifications and network access out of this build. The child CSP blocks connections and inline script handlers. Buttons use a static action table. HTML sinks pass through DOMPurify 3.5.1. SheetJS 0.20.3 runs locally on demand. Only use fictional files for import. Recheck both the wrapper and workspace on desktop and mobile after upstream changes.
 
 The KOM17 home capture uses the Mini App at b00f21f6 with a local Telegram stub and fictional data. Keep the device WebP, full PNG, optimized variants, case pages and versioned links in sync when replacing it.

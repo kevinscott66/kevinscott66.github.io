@@ -12,6 +12,18 @@ from sync_assets import sync
 
 
 class DemoScriptPolicies(unittest.TestCase):
+    def test_vahtahoz_sandbox_and_rendering(self):
+        demo = ROOT / 'demos/vahtahoz'
+        self.assertIn('sandbox="allow-scripts allow-downloads"', (demo / 'index.html').read_text())
+        page = (demo / 'workspace.html').read_text()
+        for rule in ("script-src 'self';", "script-src-attr 'none';", "connect-src 'none';"):
+            self.assertIn(rule, page)
+        app = (demo / 'app.js').read_text()
+        self.assertNotRegex(app, r'\.innerHTML\s*=(?!=)(?!\s*cleanView\()')
+        self.assertNotRegex(app, r'\b(?:fetch|eval)\s*\(|supabase\.co')
+        self.assertIn('DOMPurify.sanitize', app)
+        self.assertIn('parseBackup(r.result)', app)
+
     def test_only_local_or_hash_approved_scripts(self):
         for page in [*(ROOT / 'demos').glob('*/index.html'), ROOT / 'demos/dom/help.html']:
             with self.subTest(page=page):
