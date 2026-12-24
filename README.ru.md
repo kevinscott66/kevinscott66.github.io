@@ -26,7 +26,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Главная и редакционные кейсы не требуют сборки, фреймворка, установки пакетов и JavaScript. У интерактивных демо собственная среда выполнения и проверки. Для шрифтов Google Fonts предусмотрены системные замены.
 
-`demos/svg-studio/` — SVG-редактор со своим README, условиями использования иллюстраций и проверками JavaScript. `/demos/vedomost/` обслуживается Cloudflare; источник фактов о приложении и публикации — [репозиторий Ведомости](https://github.com/kevinscott66/vedomost).
+`demos/svg-studio/` — SVG-редактор с [документацией на русском](https://github.com/kevinscott66/sloyra/blob/main/README.md), условиями использования иллюстраций и проверками JavaScript. `/demos/vedomost/` обслуживается Cloudflare; источник фактов о приложении и публикации — [репозиторий Ведомости](https://github.com/kevinscott66/vedomost).
 
 ## Редактирование
 

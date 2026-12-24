@@ -33,8 +33,8 @@ The homepages and editorial case studies need no build, framework, package insta
 
 - `index.html`, `ru/index.html`: homepages.
 - `case-studies/`, `ru/case-studies/`: Agent, AirChat and KOM17.
-- `demos/svg-studio/`: interactive SVG editor; its own README, artwork terms and JavaScript checks apply.
-- `/demos/vedomost/`: externally hosted Cloudflare application; canonical runtime and deployment live in the [Vedomost repository](https://github.com/kevinscott66/vedomost).
+- `demos/svg-studio/`: interactive Russian-language SVG editor; see the [English Sloyra project overview](https://github.com/kevinscott66/sloyra/blob/main/README.en.md), artwork terms and JavaScript checks.
+- `/demos/vedomost/`: externally hosted Cloudflare application; canonical runtime and deployment live in the [Vedomost repository (English)](https://github.com/kevinscott66/vedomost/blob/main/README.en.md).
 - `assets/site.css`: shared responsive styles.
 - `assets/media/`: screenshots, architecture image, videos and WebVTT captions.
 - `assets/`: bilingual PDF profiles and Open Graph images.
