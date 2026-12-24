@@ -26,7 +26,7 @@ export function About({ lang, ru }) {
           </p>
           <p>
             {ru
-              ? "Значительную часть кода создают Codex, Claude Code и другие AI-инструменты. Коммерческого IT-стажа и опыта работы в IT-команде пока нет; стек проекта не означает самостоятельное профессиональное владение им. Ищу оплачиваемые junior-задачи с техническим ревью и обучением."
+              ? "Значительную часть кода создают Codex, Claude Code и другие ИИ-инструменты. Коммерческого ИТ-стажа и опыта работы в команде разработки пока нет; стек проекта не означает самостоятельное профессиональное владение им. Ищу оплачиваемые задачи для начинающего разработчика с технической проверкой и обучением."
               : "AI tools produce a substantial part of the code. I have no commercial IT or IT-team experience yet; project stacks do not imply independent professional mastery. I am seeking paid junior tasks with technical review and learning opportunities."}
           </p>
           <Out

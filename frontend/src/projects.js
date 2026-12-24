@@ -7,7 +7,7 @@ export const mainProjects = [
     ru: [
       "Задачи, согласования, команды.",
       "Собственная мультиагентная платформа: контекст проектов, очередь задач и действия с подтверждением владельца.",
-      "Мой вклад — требования, интерфейс и проверка сценариев с ИИ. Значительную часть кода создают AI-инструменты.",
+      "Мой вклад — требования, интерфейс и проверка сценариев с ИИ. Значительную часть кода создают ИИ-инструменты.",
     ],
     en: [
       "Tasks, approvals, teams.",
@@ -25,7 +25,7 @@ export const mainProjects = [
     ru: [
       "Общение с контролем над ключами.",
       "Переносимая идентичность и клиентское шифрование. Браузерный клиент и реальные экраны профиля.",
-      "Мой фокус — сценарии аккаунта и восстановления с ИИ. Реализация AI-assisted; независимый аудит безопасности не заявляется.",
+      "Мой фокус — сценарии аккаунта и восстановления с ИИ. Реализация с помощью ИИ; независимый аудит безопасности не заявляется.",
     ],
     en: [
       "Communication. Your keys.",
@@ -34,6 +34,7 @@ export const mainProjects = [
     ],
     case: "airchat",
     source: "https://github.com/kevinscott66/airchat",
+    sourceRu: "https://github.com/kevinscott66/airchat/blob/main/README.ru.md",
     live: "https://air.dobropalm.tech",
   },
   {
@@ -53,6 +54,7 @@ export const mainProjects = [
     ],
     case: "kom17",
     source: "https://github.com/kevinscott66/kom17",
+    sourceRu: "https://github.com/kevinscott66/kom17/blob/main/README.ru.md",
   },
 ];
 export const other = [
@@ -83,7 +85,7 @@ export const other = [
     image: "lila-demo.webp",
     type: "own",
     ru: "Демо студии тату и маникюра. Выберите услугу и время или откройте кабинет мастера, чтобы настроить цены и расписание.",
-    en: "Tattoo and nail studio demo. Choose a service and time, or set prices and availability in the artist dashboard.",
+    en: "Tattoo and nail studio demo in Russian. Choose a service and time, or set prices and availability in the artist dashboard.",
     link: "/demos/lila/",
   },
   {
@@ -93,7 +95,7 @@ export const other = [
     image: "forma-demo.webp",
     type: "own",
     ru: "Демо стоматологии. Сравните улыбку до и после лечения, запишитесь к врачу или составьте график приёма в кабинете персонала.",
-    en: "Dental clinic demo. Compare before and after images, book a visit or manage appointments in the staff dashboard.",
+    en: "Dental clinic demo in Russian. Compare before and after images, book a visit or manage appointments in the staff dashboard.",
     link: "/demos/forma/",
   },
   {
@@ -103,12 +105,13 @@ export const other = [
     image: "dom-demo.webp",
     type: "own",
     ru: "Демо сайта детского дома. Посмотрите, чем занимаются дети, выберите способ помощи и составьте сообщение координатору.",
-    en: "A two-page demo for a children’s home. Explore activities, choose how to help and preview a message to the coordinator.",
+    en: "A two-page Russian-language demo for a children’s home. Explore activities, choose how to help and preview a message to the coordinator.",
     link: "/demos/dom/",
   },
   {
     id: "vahtahoz",
-    name: "VahtaHoz",
+    name: "ВахтаХоз",
+    nameEn: "VahtaHoz",
     image: "vahtahoz-stock.jpg",
     type: "own",
     ru: "Демо без входа. Примите товар, выдайте его бригаде и проверьте остаток в журнале.",
@@ -123,6 +126,7 @@ export const other = [
     ru: "Личная аудиобиблиотека: импорт, избранное и очередь. Flutter/Dart; на экране вымышленные треки.",
     en: "Personal audio library: import, favourites and queues. Flutter/Dart; fictional demo tracks.",
     link: "https://github.com/kevinscott66/viora",
+    linkRu: "https://github.com/kevinscott66/viora/blob/main/README.ru.md",
   },
   {
     id: "icecream",
@@ -131,26 +135,29 @@ export const other = [
     image: "icecream-storefront-layout.webp",
     type: "own",
     ru: "Витрина домашнего мороженого: выбор вкусов, корзина и предзаказ на дату. В демо можно пройти оформление.",
-    en: "A homemade ice cream storefront with a flavour carousel, cart and date selection. Try the checkout in the demo.",
+    en: "A Russian-language homemade ice cream storefront with a flavour carousel, cart and date selection. Try the checkout in the demo.",
     link: "/demos/icecream/",
   },
   {
     id: "sloyra",
-    name: "Sloyra",
+    name: "Слойра",
+    nameEn: "Sloyra",
     image: "sloyra-editor.png",
     type: "test",
     ru: "Сборка иллюстраций из SVG-предметов и векторный экспорт. Подбор по словарю, без LLM. Тестовое задание.",
-    en: "Compose existing SVG objects and export vectors. Dictionary-based matching, no LLM. Test assignment.",
+    en: "Compose existing SVG objects and export vectors in the Russian-language editor. Dictionary-based matching, no LLM. Test assignment.",
     link: "https://dobropalm.tech/demos/svg-studio/",
   },
   {
     id: "vedomost",
-    name: "Vedomost",
+    name: "Ведомость",
+    nameEn: "Vedomost",
     image: "vedomost-current-20261109.jpg",
     type: "test",
     ru: "Ученики, частичные оплаты и долг за месяц. Тестовый проект на вымышленных данных, без денежных переводов.",
     en: "Students, partial payments and monthly debt. Test project with fictional data, no money transfers.",
-    link: "https://dobropalm.tech/demos/vedomost/",
+    link: "https://dobropalm.tech/demos/vedomost/?lang=en",
+    linkRu: "https://dobropalm.tech/demos/vedomost/?lang=ru",
   },
   {
     id: "delabs",
@@ -158,7 +165,7 @@ export const other = [
     image: "delabs-current-20261109.jpg",
     type: "own",
     ru: "Собственный информационный сайт о криптоактивностях: проекты, источники и инструкции.",
-    en: "Personal information site about crypto activities, with project references, sources and guides.",
+    en: "Russian-language information site about crypto activities, with project references, sources and guides.",
     link: "https://delabs.space",
   },
 ];

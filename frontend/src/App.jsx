@@ -67,6 +67,8 @@ export function App({ initialLang = "en" }) {
         <a
           className="lang language"
           href={ru ? "/" : "/ru/"}
+          hrefLang={ru ? "en" : "ru"}
+          lang={ru ? "en" : "ru"}
           aria-label={ru ? "Switch to English" : "Переключить на русский"}
         >
           <span className={ru ? "selected" : ""}>RU</span>
@@ -107,7 +109,7 @@ export function App({ initialLang = "en" }) {
               </h1>
               <p>
                 {ru
-                  ? "Александр Павлович. Продуктовая логика, сценарии и проверка. Разработка с AI."
+                  ? "Александр Павлович. Продуктовая логика, сценарии и проверка. Разработка с ИИ."
                   : "Alexander Pavlovich. Product logic, workflows and validation. AI-assisted development."}
               </p>
               <div className="hero-actions">
@@ -166,7 +168,7 @@ export function App({ initialLang = "en" }) {
             <h3>{ru ? "Форматы сотрудничества" : "Ways to collaborate"}</h3>
             <p>
               {ru
-                ? "Junior-задачи с техническим ревью, небольшие проекты и партнёрство. Объём и критерии приёмки согласуем до старта."
+                ? "Задачи для начинающего разработчика с технической проверкой, небольшие проекты и партнёрство. Объём и критерии приёмки согласуем до старта."
                 : "Junior tasks with technical review, small projects and partnerships. Scope and acceptance criteria are agreed before work begins."}
             </p>
           </div>
@@ -208,7 +210,7 @@ export function App({ initialLang = "en" }) {
         <a className="device-credits" href="/assets/media/devices/credits.html">
           {ru ? "Фото устройств" : "Device photos"}
         </a>
-        <Out href="https://github.com/kevinscott66">GitHub</Out>
+        <Out href={ru ? "https://github.com/kevinscott66/kevinscott66/blob/main/README.ru.md" : "https://github.com/kevinscott66"}>GitHub</Out>
         <button className="mode" onClick={() => setSimple(!simple)}>
           {simple
             ? ru

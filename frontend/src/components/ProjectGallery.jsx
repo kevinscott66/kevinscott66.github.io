@@ -37,12 +37,13 @@ export function ProjectGallery({ lang, ru, filter, setFilter }) {
             .filter((p) => filter === "all" || p.type === filter)
             .map((p) => {
               const name = ru ? p.name : p.nameEn || p.name;
+              const destination = ru && p.linkRu ? p.linkRu : p.link;
               return (
                 <div id={p.id} key={p.id}>
                   <a
                     className="other-project"
-                    href={p.link}
-                    target={p.link.startsWith("/") ? undefined : "_blank"}
+                    href={destination}
+                    target={destination.startsWith("/") ? undefined : "_blank"}
                     rel="noreferrer"
                   >
                     <div className="other-image">
