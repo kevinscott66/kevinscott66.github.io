@@ -16,6 +16,7 @@ export const mainProjects = [
     ],
     case: "agent",
     source: "https://github.com/kevinscott66/ai-agents",
+    sourceRu: "https://github.com/kevinscott66/ai-agents/blob/main/README.ru.md",
   },
   {
     id: "airchat",
