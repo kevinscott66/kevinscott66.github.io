@@ -118,6 +118,23 @@ class PublicationChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing asset'):
             check_site(self.root)
 
+    def test_rejects_russian_prose_on_english_page(self):
+        self.replace('case-studies/airchat/index.html', '</h1>', ' Русский текст</h1>')
+        with self.assertRaisesRegex(ValueError, 'Russian prose on English page'):
+            check_site(self.root)
+
+    def test_rejects_cross_language_case_navigation(self):
+        self.replace('ru/case-studies/agent/index.html',
+                     'href="/ru/case-studies/airchat/"', 'href="/case-studies/airchat/"')
+        with self.assertRaisesRegex(ValueError, 'cross-language content link'):
+            check_site(self.root)
+
+    def test_rejects_wrong_resume_language(self):
+        self.replace('index.html', '/assets/resume-alexander-pavlovich-en.pdf',
+                     '/assets/resume-alexander-pavlovich-ru.pdf')
+        with self.assertRaisesRegex(ValueError, 'wrong resume language'):
+            check_site(self.root)
+
     def test_homepage_has_content_without_javascript(self):
         from check_site import Page
         for relative in ('index.html', 'ru/index.html'):

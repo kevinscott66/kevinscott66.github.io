@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import sys
 import json
+import re
 import xml.etree.ElementTree as ET
 from site_common import ROOT, ORIGIN, page_paths, route, page_stylesheet
 
@@ -28,9 +29,15 @@ class Page(HTMLParser):
         self.videos = []
         self.portraits = []
         self.switch = None
+        self.switch_lang = None
+        self.anchor_links = []
+        self.prose = []
+        self._ignored = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ('script', 'style'):
+            self._ignored += 1
         if tag == 'html':
             self.lang = a.get('lang')
         if tag == 'h1':
@@ -45,6 +52,9 @@ class Page(HTMLParser):
             self.alternates[a.get('hreflang')] = a.get('href')
         if tag == 'a' and 'language' in a.get('class', '').split():
             self.switch = a.get('href')
+            self.switch_lang = a.get('hreflang')
+        elif tag == 'a' and a.get('href'):
+            self.anchor_links.append(a['href'])
         if tag == 'img':
             for candidate in a.get('srcset', '').split(','):
                 if candidate.strip():
@@ -67,7 +77,13 @@ class Page(HTMLParser):
             if key in a:
                 self.links.append(a[key])
 
+    def handle_data(self, data):
+        if not self._ignored and data.strip():
+            self.prose.append(data.strip())
+
     def handle_endtag(self, tag):
+        if tag in ('script', 'style'):
+            self._ignored = max(0, self._ignored - 1)
         if tag == 'video':
             self.video = None
 
@@ -94,6 +110,17 @@ def check_site(root=ROOT):
         require(p.alternates == {'en': ORIGIN + english, 'ru': ORIGIN + russian, 'x-default': ORIGIN + english},
                 f'{path}: incorrect translation links')
         require(p.switch == (english if language == 'ru' else russian), f'{path}: incorrect language switch')
+        require(p.switch_lang == ('en' if language == 'ru' else 'ru'), f'{path}: missing language switch hreflang')
+        if language == 'en':
+            require(not any(re.search(r'[А-Яа-яЁё]', text) for text in p.prose), f'{path}: Russian prose on English page')
+        for href in p.anchor_links:
+            dest = urlsplit(href)
+            if dest.netloc and dest.netloc != urlsplit(ORIGIN).netloc:
+                continue
+            if dest.path == '/' or dest.path == '/ru/' or dest.path.startswith(('/case-studies/', '/ru/case-studies/')):
+                require(dest.path.startswith('/ru/') == (language == 'ru'), f'{path}: cross-language content link {href}')
+            if dest.path.startswith('/assets/resume-alexander-pavlovich-'):
+                require(dest.path == f'/assets/resume-alexander-pavlovich-{language}.pdf', f'{path}: wrong resume language')
         require(len(p.ids) == len(set(p.ids)), f'{path}: duplicate IDs')
         require(page_stylesheet(path, root) in p.links, f'{path}: stale stylesheet version; run python3 tools/sync_assets.py')
         require(p.meta.get('og:url') == ORIGIN + current, f'{path}: incorrect Open Graph URL')

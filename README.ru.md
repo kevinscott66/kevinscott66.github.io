@@ -1,10 +1,10 @@
 # dobropalm.tech
 
-[![Проверки сайта](https://github.com/kevinscott66/kevinscott66.github.io/actions/workflows/site-checks.yml/badge.svg)](https://github.com/kevinscott66/kevinscott66.github.io/actions/workflows/site-checks.yml) · [MIT](LICENSE) · [English](README.md)
+[![Проверки сайта](https://github.com/kevinscott66/kevinscott66.github.io/actions/workflows/site-checks.yml/badge.svg)](https://github.com/kevinscott66/kevinscott66.github.io/actions/workflows/site-checks.yml) · [MIT](LICENSE) · [English README](README.md)
 
-Портфолио Александра Павловича: AI-помощники, приложения, сервисы и инженерные кейсы.
+Портфолио Александра Павловича: ИИ-помощники, приложения, сервисы и инженерные кейсы.
 
-**[Сайт на русском](https://dobropalm.tech/ru/)** · [English](https://dobropalm.tech) · [GitHub-профиль](https://github.com/kevinscott66)
+**[Сайт на русском](https://dobropalm.tech/ru/)** · [English website](https://dobropalm.tech) · [GitHub-профиль на русском](https://github.com/kevinscott66/kevinscott66/blob/main/README.ru.md)
 
 ## Содержание
 
@@ -24,7 +24,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 # Открыть http://127.0.0.1:8000/ru/
 ```
 
-Главная и редакционные кейсы не требуют сборки, фреймворка, установки пакетов и JavaScript. У интерактивных демо собственный runtime и проверки. Для шрифтов Google Fonts предусмотрены системные замены.
+Главная и редакционные кейсы не требуют сборки, фреймворка, установки пакетов и JavaScript. У интерактивных демо собственная среда выполнения и проверки. Для шрифтов Google Fonts предусмотрены системные замены.
 
 `demos/svg-studio/` — SVG-редактор со своим README, условиями использования иллюстраций и проверками JavaScript. `/demos/vedomost/` обслуживается Cloudflare; источник фактов о приложении и публикации — [репозиторий Ведомости](https://github.com/kevinscott66/vedomost).
 

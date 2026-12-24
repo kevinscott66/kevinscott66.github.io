@@ -17,7 +17,7 @@ export function Evidence({ lang, ru }) {
               : "Go beyond the visuals: read the cases and source code for decisions and limitations."}
           </p>
           <Out href="/demos/agent/">
-            {ru ? "Попробовать живое демо" : "Try the live demo"}
+            {ru ? "Попробовать живое демо" : "Try the live demo (Russian)"}
           </Out>
         </div>
         <video

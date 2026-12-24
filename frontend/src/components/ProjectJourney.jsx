@@ -27,7 +27,7 @@ export function ProjectJourney({ lang, ru }) {
               >
                 {ru ? "Разобрать кейс" : "Read the case"}
               </Out>
-              <Out href={p.source}>{ru ? "Исходники" : "Source"}</Out>
+              <Out href={ru && p.sourceRu ? p.sourceRu : p.source}>{ru ? (p.sourceRu ? "Исходники" : "Исходники (EN)") : "Source"}</Out>
               {p.id === "agent" && (
                 <Out href="/assets/media/devices/agent-mac.webp">
                   {ru ? "Интерфейс на Mac" : "Interface on Mac"}
@@ -35,7 +35,7 @@ export function ProjectJourney({ lang, ru }) {
               )}
               {p.live && (
                 <Out href={p.live}>
-                  {ru ? "Открыть приложение" : "Open app"}
+                  {ru ? "Открыть приложение" : "Open app (opens in Russian)"}
                 </Out>
               )}
             </div>
