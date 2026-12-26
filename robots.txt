@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dobropalm.tech/sitemap.xml
+
+Sitemap: https://dobropalm.tech/invitik/newyear/sitemap.xml
