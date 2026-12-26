@@ -147,6 +147,16 @@ export function App({ initialLang = "en" }) {
           </section>
           <ProjectJourney lang={lang} ru={ru} />
         </div>
+        <aside className="winter-pick" aria-label={ru ? "Снеграмма" : "Snegramma"}>
+          <a href="/invitik/newyear/" hrefLang="ru">
+            <img src="/invitik/newyear/icon.png?v=1" width="104" height="104" loading="lazy" alt={ru ? "Звезда в конверте" : "Star in an envelope"} />
+            <span>
+              <strong>{ru ? "Новогодняя открытка из вашей фотографии" : "Turn a photo into a New Year card"}</strong>
+              <small>{ru ? "Снеграмма собирает портрет из звёзд. Напишите письмо и отправьте его в Telegram." : "Send a letter in Telegram and reveal a portrait made of stars. Editor in Russian."}</small>
+            </span>
+            <b>{ru ? "Создать открытку" : "Create a card"} <ArrowUpRight size={18}/></b>
+          </a>
+        </aside>
         <ProjectGallery
           lang={lang}
           ru={ru}
