@@ -71,6 +71,7 @@ class PublicationChecks(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / 'assets', self.root / 'assets')
         shutil.copytree(ROOT / 'demos', self.root / 'demos')
+        shutil.copytree(ROOT / 'invitik/newyear', self.root / 'invitik/newyear')
         shutil.copyfile(ROOT / 'sitemap.xml', self.root / 'sitemap.xml')
         for path in page_paths():
             target = self.root / path.relative_to(ROOT)
